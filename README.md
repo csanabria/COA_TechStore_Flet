@@ -37,6 +37,7 @@ python main.py
 La aplicación incluye un carrusel de promociones, búsqueda de demostración,
 un carrusel horizontal de 13 categorías y un catálogo de 20 productos que se
 filtra al seleccionar una categoría. Las tarjetas utilizan ilustraciones
-locales.
+locales. El botón del encabezado permite alternar entre el modo claro y el
+modo oscuro.
 Los archivos `index.html`, `styles.css` y `app.js` corresponden al prototipo web
 estático original; para iniciar la aplicación Flet usa `main.py`.

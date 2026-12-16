@@ -1,8 +1,8 @@
 # Catálogo temporal de productos de Techstore.
 # MODIFICACIÓN MANUAL: Edita esta lista para cambiar nombre, categoría, descripción,
 # precio, precio_anterior, descuento, etiqueta, estado destacado e imagen de cada producto.
-# Las imágenes se encuentran en assets/images/. Para reemplazar una imagen SVG por JPG/PNG/WebP,
-# cambia solo la ruta en el campo "imagen" (ej: "images/laptop_asus.jpg").
+# Las imágenes se encuentran en assets/. Cambia solo la ruta del campo "imagen"
+# para personalizar la fotografía de un producto.
 # Estructura de cada producto:
 #   - id: identificador único (entero)
 #   - nombre: nombre del producto (string)
@@ -13,7 +13,7 @@
 #   - descuento: porcentaje de descuento o None (entero o None)
 #   - etiqueta: etiqueta comercial ("Nuevo", "Oferta", "Top") o None (string o None)
 #   - destacado: True para mostrar en página principal, False para solo en categoría (bool)
-#   - imagen: ruta relativa desde assets/ (ej: "images/laptop_asus.svg")
+#   - imagen: ruta relativa desde assets/ (ej: "images/laptop_hp.jpg")
 
 CATALOGO_PRODUCTOS = [
     {
@@ -26,7 +26,7 @@ CATALOGO_PRODUCTOS = [
         "descuento": 14,
         "etiqueta": "Nuevo",
         "destacado": True,
-        "imagen": "images/laptop_asus.svg",
+        "imagen": "images/laptop_asus.jpg",
     },
     {
         "id": 2,
@@ -38,7 +38,7 @@ CATALOGO_PRODUCTOS = [
         "descuento": 12,
         "etiqueta": "Oferta",
         "destacado": True,
-        "imagen": "images/smartphone_galaxy.svg",
+        "imagen": "images/smartphone_galaxy.jpg",
     },
     {
         "id": 3,
@@ -50,7 +50,7 @@ CATALOGO_PRODUCTOS = [
         "descuento": 13,
         "etiqueta": "Top",
         "destacado": True,
-        "imagen": "images/audifonos_sony.svg",
+        "imagen": "images/audifonos_sony.jpg",
     },
     {
         "id": 4,
@@ -62,7 +62,7 @@ CATALOGO_PRODUCTOS = [
         "descuento": None,
         "etiqueta": None,
         "destacado": True,
-        "imagen": "images/mouse_logitech.svg",
+        "imagen": "images/mouse_logitech.jpg",
     },
     {
         "id": 5,
@@ -74,7 +74,7 @@ CATALOGO_PRODUCTOS = [
         "descuento": 13,
         "etiqueta": "Nuevo",
         "destacado": True,
-        "imagen": "images/tablet_ipad.svg",
+        "imagen": "images/tablet_ipad.jpg",
     },
     {
         "id": 6,
@@ -86,7 +86,7 @@ CATALOGO_PRODUCTOS = [
         "descuento": None,
         "etiqueta": None,
         "destacado": False,
-        "imagen": "images/laptop_hp.svg",
+        "imagen": "images/laptop_hp.jpg",
     },
     {
         "id": 7,
@@ -98,7 +98,7 @@ CATALOGO_PRODUCTOS = [
         "descuento": 10,
         "etiqueta": "Oferta",
         "destacado": False,
-        "imagen": "images/smartphone_iphone.svg",
+        "imagen": "images/smartphone_iphone.jpg",
     },
     {
         "id": 8,
@@ -110,7 +110,7 @@ CATALOGO_PRODUCTOS = [
         "descuento": 17,
         "etiqueta": None,
         "destacado": False,
-        "imagen": "images/bocina_jbl.svg",
+        "imagen": "images/bocina_jbl.jpg",
     },
     {
         "id": 9,
@@ -122,7 +122,7 @@ CATALOGO_PRODUCTOS = [
         "descuento": None,
         "etiqueta": None,
         "destacado": False,
-        "imagen": "images/teclado_keychron.svg",
+        "imagen": "images/teclado_keychron.jpg",
     },
     {
         "id": 10,
@@ -134,6 +134,6 @@ CATALOGO_PRODUCTOS = [
         "descuento": 8,
         "etiqueta": "Top",
         "destacado": False,
-        "imagen": "images/smartwatch_apple.svg",
+        "imagen": "images/smartwatch_apple.jpg",
     },
 ]

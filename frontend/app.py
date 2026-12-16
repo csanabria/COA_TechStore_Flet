@@ -1,3 +1,5 @@
+from weakref import WeakKeyDictionary
+
 import flet as ft
 
 from backend.carrito import (
@@ -23,6 +25,26 @@ CART_ITEMS_HEIGHT = 360
 CART_EMPTY_STATE_HEIGHT = 64
 TEXT = "#0F172A"
 MUTED = "#64748B"
+DARK_PAGE_BG = "#0B1220"
+DARK_SURFACE = "#111827"
+DARK_INPUT_SURFACE = "#1E293B"
+DARK_CATEGORY_SURFACE = "#20233A"
+DARK_BORDER = "#334155"
+DARK_TEXT = "#F8FAFC"
+DARK_SECONDARY_TEXT = "#B6C2D1"
+DARK_NAV_TEXT = "#A6B4C7"
+DARK_MUTED = "#9AAFC5"
+DARK_TEXT_COLORS = {
+    TEXT: DARK_TEXT,
+    "#0F1E4A": "#D6DEE8",
+    "#334155": DARK_SECONDARY_TEXT,
+    "#475569": DARK_NAV_TEXT,
+    MUTED: DARK_MUTED,
+}
+DARK_BORDER_COLORS = {
+    "#F1F5F9": DARK_BORDER,
+    "#E2E8F0": "#475569",
+}
 CATEGORY_ICONS = {
     "LAPTOP_MAC": ft.Icons.LAPTOP_MAC,
     "SMARTPHONE": ft.Icons.SMARTPHONE,
@@ -57,6 +79,9 @@ def main(page: ft.Page) -> None:
     page.padding = 0
     page.theme_mode = ft.ThemeMode.LIGHT
     cart: dict[int, int] = {}
+    dark_mode = False
+    category_surface_colors = {category.surface for category in CATEGORIES}
+    theme_original_styles = WeakKeyDictionary()
     cart_count_label = ft.Text(
         "0",
         size=10,
@@ -64,6 +89,73 @@ def main(page: ft.Page) -> None:
         weight=ft.FontWeight.BOLD,
     )
     cart_dialog_open = False
+
+    def apply_theme_to_control(
+        control: ft.Control,
+        is_dark: bool,
+        visited: set[int] | None = None,
+    ) -> None:
+        if visited is None:
+            visited = set()
+        if id(control) in visited:
+            return
+        visited.add(id(control))
+
+        original_styles = theme_original_styles.setdefault(control, {})
+
+        def update_property(name: str, dark_value) -> None:
+            if not hasattr(control, name):
+                return
+            original_styles.setdefault(name, getattr(control, name))
+            original_value = original_styles[name]
+            value = dark_value(original_value) if is_dark else original_value
+            if getattr(control, name) != value:
+                setattr(control, name, value)
+
+        def dark_background(color):
+            if color == "#FFFFFF":
+                return DARK_SURFACE
+            if color == PAGE_BG:
+                return DARK_INPUT_SURFACE
+            if color in category_surface_colors:
+                return DARK_CATEGORY_SURFACE
+            return color
+
+        def dark_text(color):
+            return DARK_TEXT_COLORS.get(color, color)
+
+        def dark_border_color(color):
+            return DARK_BORDER_COLORS.get(color, color)
+
+        def dark_border(border):
+            if border is None:
+                return None
+            sides = {}
+            for side_name in ("top", "right", "bottom", "left"):
+                side = getattr(border, side_name)
+                sides[side_name] = ft.BorderSide(
+                    width=side.width,
+                    color=dark_border_color(side.color),
+                    stroke_align=side.stroke_align,
+                    style=side.style,
+                )
+            return ft.Border(**sides)
+
+        update_property("bgcolor", dark_background)
+        update_property("color", dark_text)
+        update_property("icon_color", dark_text)
+        update_property("border_color", dark_border_color)
+        update_property("border", dark_border)
+
+        for collection_name in ("controls", "actions"):
+            for child in getattr(control, collection_name, None) or []:
+                if isinstance(child, ft.Control):
+                    apply_theme_to_control(child, is_dark, visited)
+
+        for child_name in ("content", "error_content", "title", "icon"):
+            child = getattr(control, child_name, None)
+            if isinstance(child, ft.Control):
+                apply_theme_to_control(child, is_dark, visited)
 
     def show_message(message: str) -> None:
         page.show_dialog(
@@ -216,6 +308,7 @@ def main(page: ft.Page) -> None:
     def refresh_cart(summary: dict) -> None:
         cart_count_label.value = str(summary["item_count"])
         cart_dialog.content = build_cart_content(summary)
+        apply_theme_to_control(cart_dialog.content, dark_mode)
         page.update()
 
     def open_cart(summary: dict | None = None) -> None:
@@ -283,7 +376,32 @@ def main(page: ft.Page) -> None:
             actions_alignment=ft.MainAxisAlignment.END,
             bgcolor="#FFFFFF",
         )
+        apply_theme_to_control(dialog, dark_mode)
         page.show_dialog(dialog)
+
+    def toggle_theme(_) -> None:
+        nonlocal dark_mode
+        dark_mode = not dark_mode
+        page.theme_mode = ft.ThemeMode.DARK if dark_mode else ft.ThemeMode.LIGHT
+        page.bgcolor = DARK_PAGE_BG if dark_mode else PAGE_BG
+
+        visited: set[int] = set()
+        controls = [
+            *page.controls,
+            *getattr(page, "overlay", []),
+            cart_dialog,
+        ]
+        for control in controls:
+            if isinstance(control, ft.Control):
+                apply_theme_to_control(control, dark_mode, visited)
+
+        theme_button.icon = (
+            ft.Icons.LIGHT_MODE if dark_mode else ft.Icons.DARK_MODE
+        )
+        theme_button.tooltip = (
+            "Activar modo claro" if dark_mode else "Activar modo oscuro"
+        )
+        page.update()
 
     # LOGOTIPO DE LA TIENDA - MODIFICACIÓN MANUAL:
     # Para cambiar el logotipo, reemplaza el contenido del Container (icono) por una imagen:
@@ -316,6 +434,12 @@ def main(page: ft.Page) -> None:
                 on_click=lambda _: search(),
             ),
         ],
+    )
+
+    theme_button = ft.IconButton(
+        icon=ft.Icons.DARK_MODE,
+        tooltip="Activar modo oscuro",
+        on_click=toggle_theme,
     )
 
     account_button = ft.TextButton(
@@ -383,7 +507,7 @@ def main(page: ft.Page) -> None:
                     content=ft.Row(
                         alignment=ft.MainAxisAlignment.END,
                         spacing=12,
-                        controls=[account_button, cart_button],
+                        controls=[account_button, theme_button, cart_button],
                     ),
                     col={"xs": 12, "md": 3},
                 ),
@@ -398,8 +522,13 @@ def main(page: ft.Page) -> None:
             label = button.content
             if isinstance(label, ft.Text):
                 is_active = item_name == name
-                label.color = PRIMARY if is_active else "#475569"
+                light_color = PRIMARY if is_active else "#475569"
+                label.color = (
+                    PRIMARY if is_active else DARK_NAV_TEXT
+                ) if dark_mode else light_color
                 label.weight = ft.FontWeight.BOLD if is_active else ft.FontWeight.NORMAL
+                if label in theme_original_styles:
+                    theme_original_styles[label]["color"] = light_color
 
     def select_nav(name: str) -> None:
         if name == "Inicio":
@@ -412,7 +541,7 @@ def main(page: ft.Page) -> None:
         page.update()
         show_message(f"Mostrando la sección {name}.")
 
-    nav_names = ["Inicio", "Laptops", "Celulares", "Audio1", "Accesorios1", "Ofertas1"]
+    nav_names = ["Inicio", "Laptops", "Celulares", "Audio", "Accesorios", "Ofertas"]
     nav_controls: list[ft.Control] = []
     for name in nav_names:
         label = ft.Text(
@@ -744,7 +873,7 @@ def main(page: ft.Page) -> None:
         fallback_icon = CATEGORY_ICONS.get(category.icon_name, ft.Icons.IMAGE) if category else ft.Icons.IMAGE
         fallback_color = category.accent if category else PRIMARY
         fallback_bg = category.surface if category else "#EEF2FF"
-        return ft.Container(
+        card = ft.Container(
             col={"xs": 12, "sm": 6, "lg": 3},
             padding=12,
             bgcolor="#FFFFFF",
@@ -810,6 +939,9 @@ def main(page: ft.Page) -> None:
                 ],
             ),
         )
+        if dark_mode:
+            apply_theme_to_control(card, True)
+        return card
 
     featured_products = get_featured_products(CATALOGO_PRODUCTOS)
     product_cards = [
@@ -980,6 +1112,7 @@ def main(page: ft.Page) -> None:
     page.add(
         ft.Column(
             expand=True,
+            horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
             spacing=0,
             scroll=ft.ScrollMode.AUTO,
             controls=[

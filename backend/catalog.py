@@ -62,7 +62,7 @@ CATEGORIES = (
     Category(
         "Laptops",
         "Potencia para cada día",
-        "laptops.png",
+        "laptops.jpg",
         "LAPTOP_MAC",
         "#4F46E5",
         "#EEF2FF",
@@ -70,7 +70,7 @@ CATEGORIES = (
     Category(
         "Celulares",
         "Conectados contigo",
-        "phones.png",
+        "phones.jpg",
         "SMARTPHONE",
         "#0284C7",
         "#F0F9FF",
@@ -78,7 +78,7 @@ CATEGORIES = (
     Category(
         "Audio",
         "Escucha cada detalle",
-        "headphones.png",
+        "headphones.jpg",
         "HEADPHONES",
         "#D97706",
         "#FFFBEB",
@@ -86,7 +86,7 @@ CATEGORIES = (
     Category(
         "Accesorios",
         "Los complementos ideales",
-        "accessories.png",
+        "accessories.jpg",
         "MEMORY",
         "#059669",
         "#ECFDF5",
@@ -94,7 +94,7 @@ CATEGORIES = (
     Category(
         "Tablets",
         "Tu entretenimiento en grande",
-        "tablets.png",
+        "tablets.jpg",
         "TABLET_MAC",
         "#0891B2",
         "#ECFEFF",
@@ -102,7 +102,7 @@ CATEGORIES = (
     Category(
         "Gaming",
         "Juega a tu manera",
-        "gaming.png",
+        "gaming.jpg",
         "GAMEPAD",
         "#DB2777",
         "#FDF2F8",
@@ -110,7 +110,7 @@ CATEGORIES = (
     Category(
         "Smartwatches",
         "Tecnología en tu muñeca",
-        "smartwatches.png",
+        "smartwatches.jpg",
         "WATCH",
         "#7C3AED",
         "#F5F3FF",
@@ -118,7 +118,7 @@ CATEGORIES = (
     Category(
         "Cámaras",
         "Captura cada momento",
-        "cameras.png",
+        "cameras.jpg",
         "CAMERA_ALT",
         "#EA580C",
         "#FFF7ED",
@@ -126,7 +126,7 @@ CATEGORIES = (
     Category(
         "Monitores",
         "Más espacio para tus ideas",
-        "monitors.png",
+        "monitors.jpg",
         "MONITOR",
         "#0F766E",
         "#F0FDFA",
@@ -134,7 +134,7 @@ CATEGORIES = (
     Category(
         "Componentes PC",
         "Arma tu próximo equipo",
-        "pc-components.png",
+        "pc-components.jpg",
         "MEMORY",
         "#4F46E5",
         "#EEF2FF",
@@ -142,7 +142,7 @@ CATEGORIES = (
     Category(
         "Almacenamiento",
         "Guarda más y más rápido",
-        "storage.png",
+        "storage.jpg",
         "SD_STORAGE",
         "#0369A1",
         "#F0F9FF",
@@ -150,7 +150,7 @@ CATEGORIES = (
     Category(
         "Redes",
         "Conexión para todo tu hogar",
-        "networking.png",
+        "networking.jpg",
         "ROUTER",
         "#15803D",
         "#F0FDF4",
@@ -158,7 +158,7 @@ CATEGORIES = (
     Category(
         "Hogar inteligente",
         "Tecnología que simplifica tu día",
-        "smart-home.png",
+        "smart-home.jpg",
         "LIGHTBULB",
         "#CA8A04",
         "#FEFCE8",
