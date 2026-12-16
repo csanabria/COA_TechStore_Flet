@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 920" role="img" aria-labelledby="title description">
+  <title id="title">Cinco conceptos de logotipo para Techstore</title>
+  <desc id="description">Propuestas Pulso, Órbita, Píxel, Nodo y Smart Shop.</desc>
+  <defs>
+    <linearGradient id="blue-cyan" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="cyan-blue" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#06B6D4"/>
+      <stop offset="1" stop-color="#4F46E5"/>
+    </linearGradient>
+    <style>
+      .card { fill: #FFFFFF; stroke: #E2E8F0; stroke-width: 2; }
+      .wordmark { fill: #14213D; font: 800 21px "Segoe UI", Arial, sans-serif; letter-spacing: 2px; }
+      .name { fill: #334155; font: 700 16px "Segoe UI", Arial, sans-serif; }
+      .detail { fill: #64748B; font: 13px "Segoe UI", Arial, sans-serif; }
+      .navy-line { fill: none; stroke: #14213D; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <rect width="1120" height="920" fill="#F5F7FB"/>
+  <text x="52" y="58" fill="#14213D" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="800" letter-spacing="1.5">TECHSTORE · CONCEPTOS DE LOGOTIPO</text>
+  <text x="54" y="91" fill="#64748B" font-family="Segoe UI, Arial, sans-serif" font-size="15">Cinco direcciones visuales para elegir la identidad de la tienda</text>
+
+  <g transform="translate(40 125)">
+    <rect class="card" width="320" height="340" rx="22"/>
+    <g transform="translate(0 5)">
+      <path d="M107 83h106M160 83v92" fill="none" stroke="url(#blue-cyan)" stroke-width="16" stroke-linecap="round"/>
+      <path d="M107 83H82V58M213 83h25V58M160 175v24" class="navy-line" stroke-width="7"/>
+      <circle cx="82" cy="55" r="8" fill="#4F46E5"/>
+      <circle cx="238" cy="55" r="8" fill="#06B6D4"/>
+      <circle cx="160" cy="202" r="8" fill="#06B6D4"/>
+    </g>
+    <text class="wordmark" x="160" y="244" text-anchor="middle">TECHSTORE</text>
+    <text class="name" x="160" y="284" text-anchor="middle">1 · PULSO</text>
+    <text class="detail" x="160" y="309" text-anchor="middle">Una T conectada y dinámica</text>
+  </g>
+
+  <g transform="translate(400 125)">
+    <rect class="card" width="320" height="340" rx="22"/>
+    <circle cx="160" cy="91" r="51" fill="none" stroke="#14213D" stroke-width="8"/>
+    <path d="M117 117a51 51 0 0 1 77-59" fill="none" stroke="url(#blue-cyan)" stroke-width="10" stroke-linecap="round"/>
+    <path d="m187 52 13 3-4 14" fill="none" stroke="#06B6D4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M140 91h40M160 91v35" fill="none" stroke="#4F46E5" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="209" cy="133" r="7" fill="#06B6D4"/>
+    <text class="wordmark" x="160" y="244" text-anchor="middle">TECHSTORE</text>
+    <text class="name" x="160" y="284" text-anchor="middle">2 · ÓRBITA</text>
+    <text class="detail" x="160" y="309" text-anchor="middle">Tecnología en movimiento</text>
+  </g>
+
+  <g transform="translate(760 125)">
+    <rect class="card" width="320" height="340" rx="22"/>
+    <rect x="107" y="52" width="38" height="38" rx="8" fill="#4F46E5"/>
+    <rect x="153" y="52" width="38" height="38" rx="8" fill="url(#blue-cyan)"/>
+    <rect x="199" y="52" width="14" height="38" rx="7" fill="#06B6D4"/>
+    <rect x="153" y="98" width="38" height="38" rx="8" fill="#4F46E5"/>
+    <rect x="153" y="144" width="38" height="38" rx="8" fill="url(#cyan-blue)"/>
+    <rect x="153" y="190" width="38" height="15" rx="7" fill="#06B6D4"/>
+    <text class="wordmark" x="160" y="244" text-anchor="middle">TECHSTORE</text>
+    <text class="name" x="160" y="284" text-anchor="middle">3 · PÍXEL</text>
+    <text class="detail" x="160" y="309" text-anchor="middle">Modular, digital y reconocible</text>
+  </g>
+
+  <g transform="translate(220 500)">
+    <rect class="card" width="320" height="340" rx="22"/>
+    <path d="m160 45 58 34v68l-58 34-58-34V79z" fill="none" stroke="#14213D" stroke-width="8" stroke-linejoin="round"/>
+    <path d="m127 115 25-28v20h31l-28 31v-22z" fill="url(#blue-cyan)" stroke="url(#blue-cyan)" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="160" cy="62" r="6" fill="#06B6D4"/>
+    <text class="wordmark" x="160" y="244" text-anchor="middle">TECHSTORE</text>
+    <text class="name" x="160" y="284" text-anchor="middle">4 · NODO</text>
+    <text class="detail" x="160" y="309" text-anchor="middle">Conexión, seguridad y avance</text>
+  </g>
+
+  <g transform="translate(580 500)">
+    <rect class="card" width="320" height="340" rx="22"/>
+    <path d="M111 83h98l-8 91h-82z" fill="none" stroke="#14213D" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M137 85V68a23 23 0 0 1 46 0v17" fill="none" stroke="url(#blue-cyan)" stroke-width="8" stroke-linecap="round"/>
+    <path d="m166 104-18 29h16l-7 22 23-32h-16z" fill="url(#blue-cyan)" stroke="url(#blue-cyan)" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="126" cy="184" r="7" fill="#4F46E5"/>
+    <circle cx="194" cy="184" r="7" fill="#06B6D4"/>
+    <text class="wordmark" x="160" y="244" text-anchor="middle">TECHSTORE</text>
+    <text class="name" x="160" y="284" text-anchor="middle">5 · SMART SHOP</text>
+    <text class="detail" x="160" y="309" text-anchor="middle">Compra + energía tecnológica</text>
+  </g>
+</svg>

@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="en.page.title" xml:space="preserve"><value>Techstore | Technology that takes you further</value></data>
+  <data name="es.page.title" xml:space="preserve"><value>Techstore | Tecnología que te lleva más lejos</value></data>
+  <data name="en.common.close" xml:space="preserve"><value>Close</value></data>
+  <data name="es.common.close" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="en.cart.title" xml:space="preserve"><value>Your cart</value></data>
+  <data name="es.cart.title" xml:space="preserve"><value>Tu carrito</value></data>
+  <data name="en.cart.empty" xml:space="preserve"><value>Your cart is empty</value></data>
+  <data name="es.cart.empty" xml:space="preserve"><value>Tu carrito está vacío</value></data>
+  <data name="en.cart.unit_price" xml:space="preserve"><value>Unit price: {price}</value></data>
+  <data name="es.cart.unit_price" xml:space="preserve"><value>Precio unitario: {price}</value></data>
+  <data name="en.cart.subtotal" xml:space="preserve"><value>Subtotal: {price}</value></data>
+  <data name="es.cart.subtotal" xml:space="preserve"><value>Subtotal: {price}</value></data>
+  <data name="en.cart.remove_product" xml:space="preserve"><value>Remove product</value></data>
+  <data name="es.cart.remove_product" xml:space="preserve"><value>Eliminar producto</value></data>
+  <data name="en.cart.quantity" xml:space="preserve"><value>Quantity</value></data>
+  <data name="es.cart.quantity" xml:space="preserve"><value>Cantidad</value></data>
+  <data name="en.cart.decrease_quantity" xml:space="preserve"><value>Decrease quantity</value></data>
+  <data name="es.cart.decrease_quantity" xml:space="preserve"><value>Disminuir cantidad</value></data>
+  <data name="en.cart.increase_quantity" xml:space="preserve"><value>Increase quantity</value></data>
+  <data name="es.cart.increase_quantity" xml:space="preserve"><value>Aumentar cantidad</value></data>
+  <data name="en.cart.total" xml:space="preserve"><value>Total</value></data>
+  <data name="es.cart.total" xml:space="preserve"><value>Total</value></data>
+  <data name="en.cart.error_update" xml:space="preserve"><value>The product quantity could not be updated.</value></data>
+  <data name="es.cart.error_update" xml:space="preserve"><value>No se pudo actualizar la cantidad del producto.</value></data>
+  <data name="en.cart.error_remove" xml:space="preserve"><value>The product could not be removed from the cart.</value></data>
+  <data name="es.cart.error_remove" xml:space="preserve"><value>No se pudo eliminar el producto del carrito.</value></data>
+  <data name="en.cart.error_add" xml:space="preserve"><value>The product could not be added to the cart.</value></data>
+  <data name="es.cart.error_add" xml:space="preserve"><value>No se pudo agregar el producto al carrito.</value></data>
+  <data name="en.cart.add_product" xml:space="preserve"><value>Add to cart</value></data>
+  <data name="es.cart.add_product" xml:space="preserve"><value>Agregar al carrito</value></data>
+  <data name="en.cart.subtitle" xml:space="preserve"><value>Your purchase</value></data>
+  <data name="es.cart.subtitle" xml:space="preserve"><value>Tu compra</value></data>
+  <data name="en.search.placeholder" xml:space="preserve"><value>Search laptops, headphones, accessories...</value></data>
+  <data name="es.search.placeholder" xml:space="preserve"><value>Busca laptops, audífonos, accesorios...</value></data>
+  <data name="en.search.button" xml:space="preserve"><value>Search</value></data>
+  <data name="es.search.button" xml:space="preserve"><value>Buscar</value></data>
+  <data name="en.search.empty" xml:space="preserve"><value>Enter the product you are looking for.</value></data>
+  <data name="es.search.empty" xml:space="preserve"><value>Escribe qué producto estás buscando.</value></data>
+  <data name="en.search.query" xml:space="preserve"><value>Searching for "{query}" in Techstore...</value></data>
+  <data name="es.search.query" xml:space="preserve"><value>Buscando "{query}" en Techstore...</value></data>
+  <data name="en.theme.enable_dark" xml:space="preserve"><value>Enable dark mode</value></data>
+  <data name="es.theme.enable_dark" xml:space="preserve"><value>Activar modo oscuro</value></data>
+  <data name="en.theme.enable_light" xml:space="preserve"><value>Enable light mode</value></data>
+  <data name="es.theme.enable_light" xml:space="preserve"><value>Activar modo claro</value></data>
+  <data name="en.account.title" xml:space="preserve"><value>My account</value></data>
+  <data name="es.account.title" xml:space="preserve"><value>Mi cuenta</value></data>
+  <data name="en.account.sign_in" xml:space="preserve"><value>Sign in</value></data>
+  <data name="es.account.sign_in" xml:space="preserve"><value>Ingresar</value></data>
+  <data name="en.account.coming_soon" xml:space="preserve"><value>The account section will be available soon.</value></data>
+  <data name="es.account.coming_soon" xml:space="preserve"><value>La sección de cuenta estará disponible próximamente.</value></data>
+  <data name="en.nav.home" xml:space="preserve"><value>Home</value></data>
+  <data name="es.nav.home" xml:space="preserve"><value>Inicio</value></data>
+  <data name="en.nav.offers" xml:space="preserve"><value>Offers</value></data>
+  <data name="es.nav.offers" xml:space="preserve"><value>Ofertas</value></data>
+  <data name="en.nav.section_message" xml:space="preserve"><value>Showing the {section} section.</value></data>
+  <data name="es.nav.section_message" xml:space="preserve"><value>Mostrando la sección {section}.</value></data>
+  <data name="en.promotion.show" xml:space="preserve"><value>Show promotion {number}</value></data>
+  <data name="es.promotion.show" xml:space="preserve"><value>Mostrar promoción {number}</value></data>
+  <data name="en.promotion.0.tag" xml:space="preserve"><value>NEW ARRIVALS · NEXT GENERATION</value></data>
+  <data name="es.promotion.0.tag" xml:space="preserve"><value>LANZAMIENTOS · NUEVA GENERACIÓN</value></data>
+  <data name="en.promotion.0.title" xml:space="preserve"><value>Unlimited power
+for your work.</value></data>
+  <data name="es.promotion.0.title" xml:space="preserve"><value>Potencia sin límites
+para tu trabajo.</value></data>
+  <data name="en.promotion.0.description" xml:space="preserve"><value>Discover ultra-thin laptops with the latest-generation processors and all-day battery life.</value></data>
+  <data name="es.promotion.0.description" xml:space="preserve"><value>Descubre laptops ultradelgadas con procesadores de última generación y batería para todo el día.</value></data>
+  <data name="en.promotion.0.badge" xml:space="preserve"><value>12 interest-free installments</value></data>
+  <data name="es.promotion.0.badge" xml:space="preserve"><value>12 MSI sin interés</value></data>
+  <data name="en.promotion.1.tag" xml:space="preserve"><value>IMMERSIVE SOUND · PRO AUDIO</value></data>
+  <data name="es.promotion.1.tag" xml:space="preserve"><value>SONIDO INMERSIVO · AUDIO PRO</value></data>
+  <data name="en.promotion.1.title" xml:space="preserve"><value>Hear every note
+with total clarity.</value></data>
+  <data name="es.promotion.1.title" xml:space="preserve"><value>Escucha cada nota
+con claridad total.</value></data>
+  <data name="en.promotion.1.description" xml:space="preserve"><value>Noise-cancelling headphones and portable speakers with up to 30% off.</value></data>
+  <data name="es.promotion.1.description" xml:space="preserve"><value>Audífonos con cancelación activa de ruido y bocinas portátiles con hasta 30% de descuento.</value></data>
+  <data name="en.promotion.1.badge" xml:space="preserve"><value>Up to 30% OFF</value></data>
+  <data name="es.promotion.1.badge" xml:space="preserve"><value>Hasta 30% OFF</value></data>
+  <data name="en.promotion.2.tag" xml:space="preserve"><value>TECH DAYS · SPECIAL EDITION</value></data>
+  <data name="es.promotion.2.tag" xml:space="preserve"><value>TECH DAYS · EDICIÓN ESPECIAL</value></data>
+  <data name="en.promotion.2.title" xml:space="preserve"><value>Technology that
+takes you further.</value></data>
+  <data name="es.promotion.2.title" xml:space="preserve"><value>Tecnología que
+te lleva más lejos.</value></data>
+  <data name="en.promotion.2.description" xml:space="preserve"><value>Get what you want today. Now is the best time: up to 40% off selected technology.</value></data>
+  <data name="es.promotion.2.description" xml:space="preserve"><value>Estrena eso que quieres. Hoy es el mejor momento: hasta 40% de descuento en tecnología seleccionada.</value></data>
+  <data name="en.promotion.2.badge" xml:space="preserve"><value>Up to 40% OFF</value></data>
+  <data name="es.promotion.2.badge" xml:space="preserve"><value>Hasta 40% OFF</value></data>
+  <data name="en.hero.explore_offers" xml:space="preserve"><value>Explore offers</value></data>
+  <data name="es.hero.explore_offers" xml:space="preserve"><value>Explorar ofertas</value></data>
+  <data name="en.hero.explore_message" xml:space="preserve"><value>Explore our categories and promotions.</value></data>
+  <data name="es.hero.explore_message" xml:space="preserve"><value>Explora nuestras categorías y promociones.</value></data>
+  <data name="en.hero.conditions" xml:space="preserve"><value>View terms</value></data>
+  <data name="es.hero.conditions" xml:space="preserve"><value>Ver condiciones</value></data>
+  <data name="en.hero.conditions_message" xml:space="preserve"><value>Promotion valid on selected products while supplies last. Check availability and terms before purchasing.</value></data>
+  <data name="es.hero.conditions_message" xml:space="preserve"><value>Promoción válida en productos seleccionados hasta agotar existencias. Consulta disponibilidad y condiciones antes de comprar.</value></data>
+  <data name="en.hero.offers" xml:space="preserve"><value>OFFERS</value></data>
+  <data name="es.hero.offers" xml:space="preserve"><value>OFERTAS</value></data>
+  <data name="en.categories.title" xml:space="preserve"><value>Shop by category</value></data>
+  <data name="es.categories.title" xml:space="preserve"><value>Compra por categoría</value></data>
+  <data name="en.categories.subtitle" xml:space="preserve"><value>Quickly find what you are looking for</value></data>
+  <data name="es.categories.subtitle" xml:space="preserve"><value>Encuentra rápido lo que estás buscando</value></data>
+  <data name="en.categories.previous" xml:space="preserve"><value>Previous categories</value></data>
+  <data name="es.categories.previous" xml:space="preserve"><value>Categorías anteriores</value></data>
+  <data name="en.categories.next" xml:space="preserve"><value>More categories</value></data>
+  <data name="es.categories.next" xml:space="preserve"><value>Más categorías</value></data>
+  <data name="en.products.featured" xml:space="preserve"><value>Featured products</value></data>
+  <data name="es.products.featured" xml:space="preserve"><value>Productos destacados</value></data>
+  <data name="en.products.featured_count" xml:space="preserve"><value>Explore {count} featured products</value></data>
+  <data name="es.products.featured_count" xml:space="preserve"><value>Explora {count} productos destacados</value></data>
+  <data name="en.products.browse_count" xml:space="preserve"><value>Explore {count} technology products</value></data>
+  <data name="es.products.browse_count" xml:space="preserve"><value>Explora {count} productos de tecnología</value></data>
+  <data name="en.products.category_count" xml:space="preserve"><value>{count} products found</value></data>
+  <data name="es.products.category_count" xml:space="preserve"><value>{count} productos encontrados</value></data>
+  <data name="en.products.in_category" xml:space="preserve"><value>Products in {category}</value></data>
+  <data name="es.products.in_category" xml:space="preserve"><value>Productos de {category}</value></data>
+  <data name="en.products.category_message" xml:space="preserve"><value>Showing {count} products in {category}.</value></data>
+  <data name="es.products.category_message" xml:space="preserve"><value>Mostrando {count} productos de {category}.</value></data>
+  <data name="en.products.all" xml:space="preserve"><value>All products</value></data>
+  <data name="es.products.all" xml:space="preserve"><value>Todos los productos</value></data>
+  <data name="en.products.all_count" xml:space="preserve"><value>{count} products in the catalog</value></data>
+  <data name="es.products.all_count" xml:space="preserve"><value>{count} productos en el catálogo</value></data>
+  <data name="en.products.empty" xml:space="preserve"><value>The catalog is empty for now.</value></data>
+  <data name="es.products.empty" xml:space="preserve"><value>El catálogo está vacío por el momento.</value></data>
+  <data name="en.banner.free_shipping" xml:space="preserve"><value>Free shipping on purchases over $1,500</value></data>
+  <data name="es.banner.free_shipping" xml:space="preserve"><value>Envío gratis en compras mayores a $1,500</value></data>
+  <data name="en.banner.secure_purchase" xml:space="preserve"><value>Secure shopping · Official warranty</value></data>
+  <data name="es.banner.secure_purchase" xml:space="preserve"><value>Compra segura · Garantía oficial</value></data>
+  <data name="en.category.laptops.name" xml:space="preserve"><value>Laptops</value></data>
+  <data name="es.category.laptops.name" xml:space="preserve"><value>Laptops</value></data>
+  <data name="en.category.laptops.label" xml:space="preserve"><value>LAPTOPS</value></data>
+  <data name="es.category.laptops.label" xml:space="preserve"><value>LAPTOPS</value></data>
+  <data name="en.category.laptops.subtitle" xml:space="preserve"><value>Power for every day</value></data>
+  <data name="es.category.laptops.subtitle" xml:space="preserve"><value>Potencia para cada día</value></data>
+  <data name="en.category.laptops.image" xml:space="preserve"><value>Image of the laptops category</value></data>
+  <data name="es.category.laptops.image" xml:space="preserve"><value>Imagen de la categoría de laptops</value></data>
+  <data name="en.category.phones.name" xml:space="preserve"><value>Phones</value></data>
+  <data name="es.category.phones.name" xml:space="preserve"><value>Celulares</value></data>
+  <data name="en.category.phones.label" xml:space="preserve"><value>PHONES</value></data>
+  <data name="es.category.phones.label" xml:space="preserve"><value>CELULARES</value></data>
+  <data name="en.category.phones.subtitle" xml:space="preserve"><value>Connected with you</value></data>
+  <data name="es.category.phones.subtitle" xml:space="preserve"><value>Conectados contigo</value></data>
+  <data name="en.category.phones.image" xml:space="preserve"><value>Image of the phones category</value></data>
+  <data name="es.category.phones.image" xml:space="preserve"><value>Imagen de la categoría de celulares</value></data>
+  <data name="en.category.audio.name" xml:space="preserve"><value>Audio</value></data>
+  <data name="es.category.audio.name" xml:space="preserve"><value>Audio</value></data>
+  <data name="en.category.audio.label" xml:space="preserve"><value>AUDIO</value></data>
+  <data name="es.category.audio.label" xml:space="preserve"><value>AUDIO</value></data>
+  <data name="en.category.audio.subtitle" xml:space="preserve"><value>Hear every detail</value></data>
+  <data name="es.category.audio.subtitle" xml:space="preserve"><value>Escucha cada detalle</value></data>
+  <data name="en.category.audio.image" xml:space="preserve"><value>Image of the audio category</value></data>
+  <data name="es.category.audio.image" xml:space="preserve"><value>Imagen de la categoría de audio</value></data>
+  <data name="en.category.accessories.name" xml:space="preserve"><value>Accessories</value></data>
+  <data name="es.category.accessories.name" xml:space="preserve"><value>Accesorios</value></data>
+  <data name="en.category.accessories.label" xml:space="preserve"><value>ACCESSORIES</value></data>
+  <data name="es.category.accessories.label" xml:space="preserve"><value>ACCESORIOS</value></data>
+  <data name="en.category.accessories.subtitle" xml:space="preserve"><value>The perfect add-ons</value></data>
+  <data name="es.category.accessories.subtitle" xml:space="preserve"><value>Los complementos ideales</value></data>
+  <data name="en.category.accessories.image" xml:space="preserve"><value>Image of the accessories category</value></data>
+  <data name="es.category.accessories.image" xml:space="preserve"><value>Imagen de la categoría de accesorios</value></data>
+  <data name="en.category.tablets.name" xml:space="preserve"><value>Tablets</value></data>
+  <data name="es.category.tablets.name" xml:space="preserve"><value>Tablets</value></data>
+  <data name="en.category.tablets.label" xml:space="preserve"><value>TABLETS</value></data>
+  <data name="es.category.tablets.label" xml:space="preserve"><value>TABLETS</value></data>
+  <data name="en.category.tablets.subtitle" xml:space="preserve"><value>Entertainment on a bigger screen</value></data>
+  <data name="es.category.tablets.subtitle" xml:space="preserve"><value>Tu entretenimiento en grande</value></data>
+  <data name="en.category.tablets.image" xml:space="preserve"><value>Image of the tablets category</value></data>
+  <data name="es.category.tablets.image" xml:space="preserve"><value>Imagen de la categoría de tablets</value></data>
+  <data name="en.category.gaming.name" xml:space="preserve"><value>Gaming</value></data>
+  <data name="es.category.gaming.name" xml:space="preserve"><value>Gaming</value></data>
+  <data name="en.category.gaming.label" xml:space="preserve"><value>GAMING</value></data>
+  <data name="es.category.gaming.label" xml:space="preserve"><value>GAMING</value></data>
+  <data name="en.category.gaming.subtitle" xml:space="preserve"><value>Play your way</value></data>
+  <data name="es.category.gaming.subtitle" xml:space="preserve"><value>Juega a tu manera</value></data>
+  <data name="en.category.gaming.image" xml:space="preserve"><value>Image of the gaming category</value></data>
+  <data name="es.category.gaming.image" xml:space="preserve"><value>Imagen de la categoría gaming</value></data>
+  <data name="en.category.smartwatches.name" xml:space="preserve"><value>Smartwatches</value></data>
+  <data name="es.category.smartwatches.name" xml:space="preserve"><value>Smartwatches</value></data>
+  <data name="en.category.smartwatches.label" xml:space="preserve"><value>SMARTWATCHES</value></data>
+  <data name="es.category.smartwatches.label" xml:space="preserve"><value>SMARTWATCHES</value></data>
+  <data name="en.category.smartwatches.subtitle" xml:space="preserve"><value>Technology on your wrist</value></data>
+  <data name="es.category.smartwatches.subtitle" xml:space="preserve"><value>Tecnología en tu muñeca</value></data>
+  <data name="en.category.smartwatches.image" xml:space="preserve"><value>Image of the smartwatches category</value></data>
+  <data name="es.category.smartwatches.image" xml:space="preserve"><value>Imagen de la categoría de smartwatches</value></data>
+  <data name="en.category.cameras.name" xml:space="preserve"><value>Cameras</value></data>
+  <data name="es.category.cameras.name" xml:space="preserve"><value>Cámaras</value></data>
+  <data name="en.category.cameras.label" xml:space="preserve"><value>CAMERAS</value></data>
+  <data name="es.category.cameras.label" xml:space="preserve"><value>CÁMARAS</value></data>
+  <data name="en.category.cameras.subtitle" xml:space="preserve"><value>Capture every moment</value></data>
+  <data name="es.category.cameras.subtitle" xml:space="preserve"><value>Captura cada momento</value></data>
+  <data name="en.category.cameras.image" xml:space="preserve"><value>Image of the cameras category</value></data>
+  <data name="es.category.cameras.image" xml:space="preserve"><value>Imagen de la categoría de cámaras</value></data>
+  <data name="en.category.monitors.name" xml:space="preserve"><value>Monitors</value></data>
+  <data name="es.category.monitors.name" xml:space="preserve"><value>Monitores</value></data>
+  <data name="en.category.monitors.label" xml:space="preserve"><value>MONITORS</value></data>
+  <data name="es.category.monitors.label" xml:space="preserve"><value>MONITORES</value></data>
+  <data name="en.category.monitors.subtitle" xml:space="preserve"><value>More room for your ideas</value></data>
+  <data name="es.category.monitors.subtitle" xml:space="preserve"><value>Más espacio para tus ideas</value></data>
+  <data name="en.category.monitors.image" xml:space="preserve"><value>Image of the monitors category</value></data>
+  <data name="es.category.monitors.image" xml:space="preserve"><value>Imagen de la categoría de monitores</value></data>
+  <data name="en.category.pc_components.name" xml:space="preserve"><value>PC Components</value></data>
+  <data name="es.category.pc_components.name" xml:space="preserve"><value>Componentes PC</value></data>
+  <data name="en.category.pc_components.label" xml:space="preserve"><value>PC COMPONENTS</value></data>
+  <data name="es.category.pc_components.label" xml:space="preserve"><value>COMPONENTES PC</value></data>
+  <data name="en.category.pc_components.subtitle" xml:space="preserve"><value>Build your next setup</value></data>
+  <data name="es.category.pc_components.subtitle" xml:space="preserve"><value>Arma tu próximo equipo</value></data>
+  <data name="en.category.pc_components.image" xml:space="preserve"><value>Image of the PC components category</value></data>
+  <data name="es.category.pc_components.image" xml:space="preserve"><value>Imagen de la categoría de componentes PC</value></data>
+  <data name="en.category.storage.name" xml:space="preserve"><value>Storage</value></data>
+  <data name="es.category.storage.name" xml:space="preserve"><value>Almacenamiento</value></data>
+  <data name="en.category.storage.label" xml:space="preserve"><value>STORAGE</value></data>
+  <data name="es.category.storage.label" xml:space="preserve"><value>ALMACENAMIENTO</value></data>
+  <data name="en.category.storage.subtitle" xml:space="preserve"><value>Store more, faster</value></data>
+  <data name="es.category.storage.subtitle" xml:space="preserve"><value>Guarda más y más rápido</value></data>
+  <data name="en.category.storage.image" xml:space="preserve"><value>Image of the storage category</value></data>
+  <data name="es.category.storage.image" xml:space="preserve"><value>Imagen de la categoría de almacenamiento</value></data>
+  <data name="en.category.networks.name" xml:space="preserve"><value>Networking</value></data>
+  <data name="es.category.networks.name" xml:space="preserve"><value>Redes</value></data>
+  <data name="en.category.networks.label" xml:space="preserve"><value>NETWORKING</value></data>
+  <data name="es.category.networks.label" xml:space="preserve"><value>REDES</value></data>
+  <data name="en.category.networks.subtitle" xml:space="preserve"><value>Connection for your whole home</value></data>
+  <data name="es.category.networks.subtitle" xml:space="preserve"><value>Conexión para todo tu hogar</value></data>
+  <data name="en.category.networks.image" xml:space="preserve"><value>Image of the networking category</value></data>
+  <data name="es.category.networks.image" xml:space="preserve"><value>Imagen de la categoría de redes</value></data>
+  <data name="en.category.smart_home.name" xml:space="preserve"><value>Smart home</value></data>
+  <data name="es.category.smart_home.name" xml:space="preserve"><value>Hogar inteligente</value></data>
+  <data name="en.category.smart_home.label" xml:space="preserve"><value>SMART HOME</value></data>
+  <data name="es.category.smart_home.label" xml:space="preserve"><value>HOGAR INTELIGENTE</value></data>
+  <data name="en.category.smart_home.subtitle" xml:space="preserve"><value>Technology that makes your day easier</value></data>
+  <data name="es.category.smart_home.subtitle" xml:space="preserve"><value>Tecnología que simplifica tu día</value></data>
+  <data name="en.category.smart_home.image" xml:space="preserve"><value>Image of the smart home category</value></data>
+  <data name="es.category.smart_home.image" xml:space="preserve"><value>Imagen de la categoría de hogar inteligente</value></data>
+  <data name="en.product.1.name" xml:space="preserve"><value>Asus ZenBook 14 Laptop</value></data>
+  <data name="es.product.1.name" xml:space="preserve"><value>Laptop Asus ZenBook 14</value></data>
+  <data name="en.product.1.description" xml:space="preserve"><value>Ultrathin with a latest-generation processor and all-day battery life.</value></data>
+  <data name="es.product.1.description" xml:space="preserve"><value>Ultradelgada con procesador de última generación y batería para todo el día.</value></data>
+  <data name="en.product.1.image" xml:space="preserve"><value>Product image: Asus ZenBook 14 Laptop</value></data>
+  <data name="es.product.1.image" xml:space="preserve"><value>Imagen referencial de Laptop Asus ZenBook 14</value></data>
+  <data name="en.product.2.name" xml:space="preserve"><value>Galaxy S24 Smartphone</value></data>
+  <data name="es.product.2.name" xml:space="preserve"><value>Smartphone Galaxy S24</value></data>
+  <data name="en.product.2.description" xml:space="preserve"><value>AMOLED display, 50 MP camera, and long-lasting battery.</value></data>
+  <data name="es.product.2.description" xml:space="preserve"><value>Pantalla AMOLED, cámara de 50 MP y batería de larga duración.</value></data>
+  <data name="en.product.2.image" xml:space="preserve"><value>Product image: Galaxy S24 Smartphone</value></data>
+  <data name="es.product.2.image" xml:space="preserve"><value>Imagen referencial de Smartphone Galaxy S24</value></data>
+  <data name="en.product.3.name" xml:space="preserve"><value>Sony WH-1000XM5 Headphones</value></data>
+  <data name="es.product.3.name" xml:space="preserve"><value>Audífonos Sony WH-1000XM5</value></data>
+  <data name="en.product.3.description" xml:space="preserve"><value>Active noise cancellation and high-fidelity sound.</value></data>
+  <data name="es.product.3.description" xml:space="preserve"><value>Cancelación activa de ruido y sonido de alta fidelidad.</value></data>
+  <data name="en.product.3.image" xml:space="preserve"><value>Product image: Sony WH-1000XM5 Headphones</value></data>
+  <data name="es.product.3.image" xml:space="preserve"><value>Imagen referencial de Audífonos Sony WH-1000XM5</value></data>
+  <data name="en.product.4.name" xml:space="preserve"><value>Logitech MX Master 3S Mouse</value></data>
+  <data name="es.product.4.name" xml:space="preserve"><value>Mouse Logitech MX Master 3S</value></data>
+  <data name="en.product.4.description" xml:space="preserve"><value>Ergonomic, quiet, and with multi-device connectivity.</value></data>
+  <data name="es.product.4.description" xml:space="preserve"><value>Ergonómico, silencioso y con conexión multipunto.</value></data>
+  <data name="en.product.4.image" xml:space="preserve"><value>Product image: Logitech MX Master 3S Mouse</value></data>
+  <data name="es.product.4.image" xml:space="preserve"><value>Imagen referencial de Mouse Logitech MX Master 3S</value></data>
+  <data name="en.product.5.name" xml:space="preserve"><value>iPad Air 11 Tablet</value></data>
+  <data name="es.product.5.name" xml:space="preserve"><value>Tablet iPad Air 11</value></data>
+  <data name="en.product.5.description" xml:space="preserve"><value>Lightweight, powerful, and featuring a Liquid Retina display.</value></data>
+  <data name="es.product.5.description" xml:space="preserve"><value>Ligera, potente y con pantalla Liquid Retina.</value></data>
+  <data name="en.product.5.image" xml:space="preserve"><value>Product image: iPad Air 11 Tablet</value></data>
+  <data name="es.product.5.image" xml:space="preserve"><value>Imagen referencial de Tablet iPad Air 11</value></data>
+  <data name="en.product.6.name" xml:space="preserve"><value>HP Pavilion 15 Laptop</value></data>
+  <data name="es.product.6.name" xml:space="preserve"><value>Laptop HP Pavilion 15</value></data>
+  <data name="en.product.6.description" xml:space="preserve"><value>A balance of performance and value for everyday use.</value></data>
+  <data name="es.product.6.description" xml:space="preserve"><value>Equilibrio entre rendimiento y precio para el día a día.</value></data>
+  <data name="en.product.6.image" xml:space="preserve"><value>Product image: HP Pavilion 15 Laptop</value></data>
+  <data name="es.product.6.image" xml:space="preserve"><value>Imagen referencial de Laptop HP Pavilion 15</value></data>
+  <data name="en.product.7.name" xml:space="preserve"><value>iPhone 15 Smartphone</value></data>
+  <data name="es.product.7.name" xml:space="preserve"><value>Smartphone iPhone 15</value></data>
+  <data name="en.product.7.description" xml:space="preserve"><value>A16 Bionic chip and advanced camera system.</value></data>
+  <data name="es.product.7.description" xml:space="preserve"><value>Chip A16 Bionic y sistema de cámaras avanzado.</value></data>
+  <data name="en.product.7.image" xml:space="preserve"><value>Product image: iPhone 15 Smartphone</value></data>
+  <data name="es.product.7.image" xml:space="preserve"><value>Imagen referencial de Smartphone iPhone 15</value></data>
+  <data name="en.product.8.name" xml:space="preserve"><value>JBL Flip 6 Speaker</value></data>
+  <data name="es.product.8.name" xml:space="preserve"><value>Bocina JBL Flip 6</value></data>
+  <data name="en.product.8.description" xml:space="preserve"><value>Powerful sound, water-resistant, with 12-hour battery life.</value></data>
+  <data name="es.product.8.description" xml:space="preserve"><value>Sonido potente, resistente al agua y batería de 12 horas.</value></data>
+  <data name="en.product.8.image" xml:space="preserve"><value>Product image: JBL Flip 6 Speaker</value></data>
+  <data name="es.product.8.image" xml:space="preserve"><value>Imagen referencial de Bocina JBL Flip 6</value></data>
+  <data name="en.product.9.name" xml:space="preserve"><value>Keychron K2 Mechanical Keyboard</value></data>
+  <data name="es.product.9.name" xml:space="preserve"><value>Teclado Mecánico Keychron K2</value></data>
+  <data name="en.product.9.description" xml:space="preserve"><value>Swappable switches and Bluetooth connectivity.</value></data>
+  <data name="es.product.9.description" xml:space="preserve"><value>Switches intercambiables y conexión Bluetooth.</value></data>
+  <data name="en.product.9.image" xml:space="preserve"><value>Product image: Keychron K2 Mechanical Keyboard</value></data>
+  <data name="es.product.9.image" xml:space="preserve"><value>Imagen referencial de Teclado Mecánico Keychron K2</value></data>
+  <data name="en.product.10.name" xml:space="preserve"><value>Apple Watch SE Smartwatch</value></data>
+  <data name="es.product.10.name" xml:space="preserve"><value>Smartwatch Apple Watch SE</value></data>
+  <data name="en.product.10.description" xml:space="preserve"><value>Activity tracking and notifications on your wrist.</value></data>
+  <data name="es.product.10.description" xml:space="preserve"><value>Seguimiento de actividad y notificaciones en tu muñeca.</value></data>
+  <data name="en.product.10.image" xml:space="preserve"><value>Product image: Apple Watch SE Smartwatch</value></data>
+  <data name="es.product.10.image" xml:space="preserve"><value>Imagen referencial de Smartwatch Apple Watch SE</value></data>
+</root>

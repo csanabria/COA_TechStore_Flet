@@ -1,4 +1,6 @@
-from weakref import WeakKeyDictionary
+import asyncio
+from typing import TypeVar
+from weakref import ReferenceType, WeakKeyDictionary, ref
 
 import flet as ft
 
@@ -13,9 +15,10 @@ from backend.catalog import (
     CATEGORIES,
     PROMOTIONS,
     Category,
-    search_catalog,
 )
+from frontend.branding import create_logo_mark
 from frontend.catalogo import CATALOGO_PRODUCTOS
+from frontend.localization import get_text
 
 PRIMARY = "#4F46E5"
 NAVY = "#0B1739"
@@ -59,6 +62,33 @@ CATEGORY_ICONS = {
     "ROUTER": ft.Icons.ROUTER,
     "LIGHTBULB": ft.Icons.LIGHTBULB,
 }
+LOADER_MIN_DISPLAY_SECONDS = 3
+LOADER_FADE_DURATION_MS = 700
+LOADER_FADE_START_DELAY_SECONDS = 0.05
+CATEGORY_KEYS = {
+    "Laptops": "laptops",
+    "Celulares": "phones",
+    "Audio": "audio",
+    "Accesorios": "accessories",
+    "Tablets": "tablets",
+    "Gaming": "gaming",
+    "Smartwatches": "smartwatches",
+    "Cámaras": "cameras",
+    "Monitores": "monitors",
+    "Componentes PC": "pc_components",
+    "Almacenamiento": "storage",
+    "Redes": "networks",
+    "Hogar inteligente": "smart_home",
+}
+TControl = TypeVar("TControl", bound=ft.Control)
+NAVIGATION_KEYS = {
+    "Inicio": "nav.home",
+    "Laptops": "category.laptops.name",
+    "Celulares": "category.phones.name",
+    "Audio": "category.audio.name",
+    "Accesorios": "category.accessories.name",
+    "Ofertas": "nav.offers",
+}
 
 
 def get_products_by_category(catalog: list[dict], category_name: str | None = None) -> list[dict]:
@@ -73,10 +103,44 @@ def get_featured_products(catalog: list[dict]) -> list[dict]:
     return [product for product in catalog if product.get("destacado", False)]
 
 
-def main(page: ft.Page) -> None:
-    page.title = "Techstore | Tecnología que te lleva más lejos"
+async def main(page: ft.Page) -> None:
+    loader_control = page.controls[0] if page.controls else None
+    await asyncio.sleep(LOADER_MIN_DISPLAY_SECONDS)
+
+    language = "es"
+    selected_slide = 2
+    localized_controls: list[
+        tuple[ReferenceType[ft.Control], str, str, dict]
+    ] = []
+
+    def translate(key: str, **values) -> str:
+        resolved_values = {
+            name: value() if callable(value) else value
+            for name, value in values.items()
+        }
+        return get_text(key, language, **resolved_values)
+
+    def localize_property(
+        control: TControl,
+        property_name: str,
+        key: str,
+        values: dict | None = None,
+    ) -> TControl:
+        format_values = values or {}
+        setattr(control, property_name, translate(key, **format_values))
+        localized_controls.append(
+            (ref(control), property_name, key, format_values)
+        )
+        return control
+
+    def localized_text(key: str, **properties) -> ft.Text:
+        return localize_property(ft.Text("", **properties), "value", key)
+
+    page.title = translate("page.title")
     page.bgcolor = PAGE_BG
     page.padding = 0
+    page.horizontal_alignment = ft.CrossAxisAlignment.STRETCH
+    page.vertical_alignment = ft.MainAxisAlignment.START
     page.theme_mode = ft.ThemeMode.LIGHT
     cart: dict[int, int] = {}
     dark_mode = False
@@ -89,6 +153,7 @@ def main(page: ft.Page) -> None:
         weight=ft.FontWeight.BOLD,
     )
     cart_dialog_open = False
+    language_labels: dict[str, ft.Text] = {}
 
     def apply_theme_to_control(
         control: ft.Control,
@@ -157,10 +222,16 @@ def main(page: ft.Page) -> None:
             if isinstance(child, ft.Control):
                 apply_theme_to_control(child, is_dark, visited)
 
-    def show_message(message: str) -> None:
+    def show_message(message_key: str, **values) -> None:
+        message = localize_property(
+            ft.Text("", color="#FFFFFF"),
+            "value",
+            message_key,
+            values,
+        )
         page.show_dialog(
             ft.SnackBar(
-                content=ft.Text(message, color="#FFFFFF"),
+                content=message,
                 bgcolor="#172554",
                 duration=3000,
             )
@@ -177,11 +248,11 @@ def main(page: ft.Page) -> None:
 
     cart_dialog = ft.AlertDialog(
         modal=True,
-        title=ft.Text("Tu carrito", weight=ft.FontWeight.BOLD, color=TEXT),
-        content=ft.Text("Tu carrito está vacío", color=MUTED),
+        title=localized_text("cart.title", weight=ft.FontWeight.BOLD, color=TEXT),
+        content=localized_text("cart.empty", color=MUTED),
         actions=[
             ft.TextButton(
-                content="Cerrar",
+                content=translate("common.close"),
                 on_click=close_cart,
             )
         ],
@@ -189,6 +260,7 @@ def main(page: ft.Page) -> None:
         bgcolor="#FFFFFF",
         on_dismiss=on_cart_dialog_dismiss,
     )
+    localize_property(cart_dialog.actions[0], "content", "common.close")
 
     def cart_item_control(item: dict) -> ft.Container:
         return ft.Container(
@@ -207,19 +279,25 @@ def main(page: ft.Page) -> None:
                                 spacing=3,
                                 controls=[
                                     ft.Text(
-                                        item["name"],
+                                        translate(f"product.{item['id']}.name"),
                                         size=14,
                                         color=TEXT,
                                         weight=ft.FontWeight.BOLD,
                                         max_lines=2,
                                     ),
                                     ft.Text(
-                                        f"Precio unitario: ${item['unit_price']:,.2f} MXN",
+                                        translate(
+                                            "cart.unit_price",
+                                            price=f"${item['unit_price']:,.2f} MXN",
+                                        ),
                                         size=12,
                                         color=MUTED,
                                     ),
                                     ft.Text(
-                                        f"Subtotal: ${item['subtotal']:,.2f} MXN",
+                                        translate(
+                                            "cart.subtotal",
+                                            price=f"${item['subtotal']:,.2f} MXN",
+                                        ),
                                         size=12,
                                         color=TEXT,
                                         weight=ft.FontWeight.BOLD,
@@ -228,7 +306,7 @@ def main(page: ft.Page) -> None:
                             ),
                             ft.IconButton(
                                 icon=ft.Icons.DELETE_OUTLINE,
-                                tooltip="Eliminar producto",
+                                tooltip=translate("cart.remove_product"),
                                 on_click=lambda _, product_id=item["id"]: remove_cart_item(
                                     product_id
                                 ),
@@ -238,10 +316,10 @@ def main(page: ft.Page) -> None:
                     ft.Row(
                         alignment=ft.MainAxisAlignment.END,
                         controls=[
-                            ft.Text("Cantidad", size=12, color=MUTED),
+                            ft.Text(translate("cart.quantity"), size=12, color=MUTED),
                             ft.IconButton(
                                 icon=ft.Icons.REMOVE,
-                                tooltip="Disminuir cantidad",
+                                tooltip=translate("cart.decrease_quantity"),
                                 disabled=item["quantity"] == 1,
                                 on_click=lambda _, product_id=item["id"]: update_cart_quantity(
                                     product_id, increase=False
@@ -255,7 +333,7 @@ def main(page: ft.Page) -> None:
                             ),
                             ft.IconButton(
                                 icon=ft.Icons.ADD,
-                                tooltip="Aumentar cantidad",
+                                tooltip=translate("cart.increase_quantity"),
                                 on_click=lambda _, product_id=item["id"]: update_cart_quantity(
                                     product_id, increase=True
                                 ),
@@ -271,7 +349,7 @@ def main(page: ft.Page) -> None:
         item_controls = (
             [cart_item_control(item) for item in items]
             if items
-            else [ft.Text("Tu carrito está vacío", size=14, color=MUTED)]
+            else [ft.Text(translate("cart.empty"), size=14, color=MUTED)]
         )
         return ft.Container(
             width=CART_DIALOG_WIDTH,
@@ -292,7 +370,12 @@ def main(page: ft.Page) -> None:
                     ft.Row(
                         alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
                         controls=[
-                            ft.Text("Total", size=16, color=TEXT, weight=ft.FontWeight.BOLD),
+                            ft.Text(
+                                translate("cart.total"),
+                                size=16,
+                                color=TEXT,
+                                weight=ft.FontWeight.BOLD,
+                            ),
                             ft.Text(
                                 f"${summary['total']:,.2f} MXN",
                                 size=16,
@@ -328,7 +411,7 @@ def main(page: ft.Page) -> None:
         try:
             summary = operation(cart, CATALOGO_PRODUCTOS, product_id)
         except ValueError:
-            show_message("No se pudo actualizar la cantidad del producto.")
+            show_message("cart.error_update")
             return
         refresh_cart(summary)
 
@@ -336,7 +419,7 @@ def main(page: ft.Page) -> None:
         try:
             summary = remove_product_from_cart(cart, CATALOGO_PRODUCTOS, product_id)
         except ValueError:
-            show_message("No se pudo eliminar el producto del carrito.")
+            show_message("cart.error_remove")
             return
         refresh_cart(summary)
 
@@ -344,12 +427,12 @@ def main(page: ft.Page) -> None:
         try:
             summary = add_product_to_cart(cart, CATALOGO_PRODUCTOS, product_id)
         except ValueError:
-            show_message("No se pudo agregar el producto al carrito.")
+            show_message("cart.error_add")
             return
         open_cart(summary)
 
     search_field = ft.TextField(
-        hint_text="Busca laptops, audífonos, accesorios...",
+        hint_text=translate("search.placeholder"),
         prefix_icon=ft.Icons.SEARCH,
         border_radius=30,
         border_color="#E2E8F0",
@@ -358,24 +441,27 @@ def main(page: ft.Page) -> None:
         expand=True,
         on_submit=lambda _: search(),
     )
+    localize_property(search_field, "hint_text", "search.placeholder")
 
     def search() -> None:
-        show_message(search_catalog(search_field.value or ""))
+        query = (search_field.value or "").strip()
+        show_message("search.empty" if not query else "search.query", query=query)
 
-    def show_information(title: str, message: str) -> None:
+    def show_information(title_key: str, message_key: str) -> None:
         dialog = ft.AlertDialog(
             modal=True,
-            title=ft.Text(title, weight=ft.FontWeight.BOLD, color=TEXT),
-            content=ft.Text(message, color=MUTED),
+            title=localized_text(title_key, weight=ft.FontWeight.BOLD, color=TEXT),
+            content=localized_text(message_key, color=MUTED),
             actions=[
                 ft.TextButton(
-                    content="Cerrar",
+                    content=translate("common.close"),
                     on_click=lambda _: page.pop_dialog(),
                 )
             ],
             actions_alignment=ft.MainAxisAlignment.END,
             bgcolor="#FFFFFF",
         )
+        localize_property(dialog.actions[0], "content", "common.close")
         apply_theme_to_control(dialog, dark_mode)
         page.show_dialog(dialog)
 
@@ -398,49 +484,57 @@ def main(page: ft.Page) -> None:
         theme_button.icon = (
             ft.Icons.LIGHT_MODE if dark_mode else ft.Icons.DARK_MODE
         )
-        theme_button.tooltip = (
-            "Activar modo claro" if dark_mode else "Activar modo oscuro"
+        theme_button.tooltip = translate(
+            "theme.enable_light" if dark_mode else "theme.enable_dark"
         )
         page.update()
 
-    # LOGOTIPO DE LA TIENDA - MODIFICACIÓN MANUAL:
-    # Para cambiar el logotipo, reemplaza el contenido del Container (icono) por una imagen:
-    # ft.Image(src="images/logo.svg", width=40, height=40) o cambia el texto "techstore".
-    # El icono actual (ARROW_FORWARD_IOS) es un recurso gráfico de Flet; puede sustituirse por una imagen propia.
     logo = ft.Row(
         spacing=10,
         controls=[
-            ft.Container(
-                width=40,
-                height=40,
-                border_radius=12,
-                bgcolor=PRIMARY,
-                alignment=ft.Alignment.CENTER,
-                content=ft.Icon(ft.Icons.ARROW_FORWARD_IOS, color="#FFFFFF", size=20),
-            ),
+            create_logo_mark(40),
             ft.Text("techstore", size=22, weight=ft.FontWeight.BOLD, color=TEXT),
         ],
     )
 
+    search_button = ft.FilledButton(
+        content=translate("search.button"),
+        icon=ft.Icons.SEARCH,
+        bgcolor=PRIMARY,
+        color="#FFFFFF",
+        on_click=lambda _: search(),
+    )
+    localize_property(search_button, "content", "search.button")
     search_bar = ft.Row(
         spacing=8,
         controls=[
             search_field,
-            ft.FilledButton(
-                content="Buscar",
-                icon=ft.Icons.SEARCH,
-                bgcolor=PRIMARY,
-                color="#FFFFFF",
-                on_click=lambda _: search(),
-            ),
+            search_button,
         ],
     )
 
     theme_button = ft.IconButton(
         icon=ft.Icons.DARK_MODE,
-        tooltip="Activar modo oscuro",
+        tooltip=translate("theme.enable_dark"),
         on_click=toggle_theme,
     )
+
+    language_button_controls = []
+    for code in ("en", "es"):
+        label = ft.Text(
+            code.upper(),
+            size=12,
+            color=PRIMARY if code == language else MUTED,
+            weight=ft.FontWeight.BOLD if code == language else ft.FontWeight.NORMAL,
+        )
+        language_labels[code] = label
+        language_button_controls.append(
+            ft.TextButton(
+                content=label,
+                on_click=lambda _, selected=code: set_language(selected),
+            )
+        )
+    language_buttons = ft.Row(spacing=0, controls=language_button_controls)
 
     account_button = ft.TextButton(
         content=ft.Row(
@@ -450,15 +544,20 @@ def main(page: ft.Page) -> None:
                 ft.Column(
                     spacing=0,
                     controls=[
-                        ft.Text("Mi cuenta", size=12, weight=ft.FontWeight.BOLD, color=TEXT),
-                        ft.Text("Ingresar", size=11, color="#94A3B8"),
+                        localized_text(
+                            "account.title",
+                            size=12,
+                            weight=ft.FontWeight.BOLD,
+                            color=TEXT,
+                        ),
+                        localized_text("account.sign_in", size=11, color="#94A3B8"),
                     ],
                 ),
             ],
         ),
         on_click=lambda _: show_information(
-            "Mi cuenta",
-            "La sección de cuenta estará disponible próximamente.",
+            "account.title",
+            "account.coming_soon",
         ),
     )
     cart_button = ft.TextButton(
@@ -472,7 +571,12 @@ def main(page: ft.Page) -> None:
                         ft.Row(
                             spacing=4,
                             controls=[
-                                ft.Text("Carrito", size=12, weight=ft.FontWeight.BOLD, color=TEXT),
+                                localized_text(
+                                    "cart.title",
+                                    size=12,
+                                    weight=ft.FontWeight.BOLD,
+                                    color=TEXT,
+                                ),
                                 ft.Container(
                                     width=17,
                                     height=17,
@@ -483,7 +587,7 @@ def main(page: ft.Page) -> None:
                                 ),
                             ],
                         ),
-                        ft.Text("Tu compra", size=11, color="#94A3B8"),
+                        localized_text("cart.subtitle", size=11, color="#94A3B8"),
                     ],
                 ),
             ],
@@ -506,8 +610,13 @@ def main(page: ft.Page) -> None:
                 ft.Container(
                     content=ft.Row(
                         alignment=ft.MainAxisAlignment.END,
-                        spacing=12,
-                        controls=[account_button, theme_button, cart_button],
+                        spacing=4,
+                        controls=[
+                            language_buttons,
+                            account_button,
+                            theme_button,
+                            cart_button,
+                        ],
                     ),
                     col={"xs": 12, "md": 3},
                 ),
@@ -539,17 +648,21 @@ def main(page: ft.Page) -> None:
             return
         set_active_navigation(name)
         page.update()
-        show_message(f"Mostrando la sección {name}.")
+        show_message(
+            "nav.section_message",
+        section=lambda: translate(NAVIGATION_KEYS[name]),
+        )
 
     nav_names = ["Inicio", "Laptops", "Celulares", "Audio", "Accesorios", "Ofertas"]
     nav_controls: list[ft.Control] = []
     for name in nav_names:
         label = ft.Text(
-            name,
+            translate(NAVIGATION_KEYS[name]),
             size=13,
             color=PRIMARY if name == "Inicio" else "#475569",
             weight=ft.FontWeight.BOLD if name == "Inicio" else ft.FontWeight.NORMAL,
         )
+        localize_property(label, "value", NAVIGATION_KEYS[name])
         button = ft.TextButton(
             content=label,
             on_click=lambda _, selected=name: select_nav(selected),
@@ -570,26 +683,26 @@ def main(page: ft.Page) -> None:
     )
 
     hero_tag = ft.Text(
-        PROMOTIONS[2].tag,
+        translate("promotion.2.tag"),
         size=11,
         color="#C7D2FE",
         weight=ft.FontWeight.BOLD,
     )
     hero_title = ft.Text(
-        PROMOTIONS[2].title,
+        translate("promotion.2.title"),
         size=40,
         color="#FFFFFF",
         weight=ft.FontWeight.BOLD,
         max_lines=2,
     )
     hero_description = ft.Text(
-        PROMOTIONS[2].description,
+        translate("promotion.2.description"),
         size=15,
         color="#CBD5E1",
         max_lines=3,
     )
     hero_badge = ft.Text(
-        PROMOTIONS[2].badge,
+        translate("promotion.2.badge"),
         size=12,
         color=PRIMARY,
         weight=ft.FontWeight.BOLD,
@@ -602,31 +715,36 @@ def main(page: ft.Page) -> None:
     # reemplaza laptop_illustration por: ft.Image(src="images/banner_hero.svg", width=320, height=205, fit=ft.BoxFit.COVER, border_radius=18)
     # Los iconos de navegación del carrusel (slide_dots) usan ft.Icons.CIRCLE de Flet.
 
-    def set_slide(index: int) -> None:
-        slide = PROMOTIONS[index]
-        hero_tag.value = slide.tag
-        hero_title.value = slide.title
-        hero_description.value = slide.description
-        hero_badge.value = slide.badge
+    def set_slide(index: int, update: bool = True) -> None:
+        nonlocal selected_slide
+        selected_slide = index
+        hero_tag.value = translate(f"promotion.{index}.tag")
+        hero_title.value = translate(f"promotion.{index}.title")
+        hero_description.value = translate(f"promotion.{index}.description")
+        hero_badge.value = translate(f"promotion.{index}.badge")
         for dot_index, dot in enumerate(slide_dots):
             dot.icon_color = "#FFFFFF" if dot_index == index else "#7182B0"
             dot.icon_size = 12 if dot_index == index else 9
-        page.update()
+        if update:
+            page.update()
 
     for index in range(len(PROMOTIONS)):
-        slide_dots.append(
-            ft.IconButton(
-                icon=ft.Icons.CIRCLE,
-                icon_size=12 if index == 2 else 9,
-                icon_color="#FFFFFF" if index == 2 else "#7182B0",
-                tooltip=f"Mostrar promoción {index + 1}",
-                on_click=lambda _, selected=index: set_slide(selected),
-            )
+        slide_button = ft.IconButton(
+            icon=ft.Icons.CIRCLE,
+            icon_size=12 if index == 2 else 9,
+            icon_color="#FFFFFF" if index == 2 else "#7182B0",
+            tooltip=translate("promotion.show", number=index + 1),
+            on_click=lambda _, selected=index: set_slide(selected),
         )
+        localize_property(
+            slide_button,
+            "tooltip",
+            "promotion.show",
+            {"number": index + 1},
+        )
+        slide_dots.append(slide_button)
 
-    # ILUSTRACIÓN DEL BANNER - MODIFICACIÓN MANUAL:
-    # Actualmente usa un icono de Flet (AUTO_AWESOME) dentro de contenedores decorativos.
-    # Para reemplazar por una imagen real: ft.Image(src="images/banner_hero.svg", width=320, height=205, fit=ft.BoxFit.COVER, border_radius=18)
+    # La pantalla de la laptop muestra únicamente el logotipo centrado.
     laptop_illustration = ft.Column(
         horizontal_alignment=ft.CrossAxisAlignment.CENTER,
         spacing=0,
@@ -642,11 +760,7 @@ def main(page: ft.Page) -> None:
                     alignment=ft.Alignment.CENTER,
                     border_radius=10,
                     bgcolor="#16275A",
-                    content=ft.Icon(
-                        ft.Icons.AUTO_AWESOME,
-                        size=74,
-                        color="#A5B4FC",
-                    ),
+                    content=create_logo_mark(64),
                 ),
             ),
             ft.Container(
@@ -681,23 +795,30 @@ def main(page: ft.Page) -> None:
                             wrap=True,
                             spacing=12,
                             controls=[
-                                ft.FilledButton(
-                                    content="Explorar ofertas",
-                                    icon=ft.Icons.ARROW_FORWARD,
-                                    bgcolor="#FFFFFF",
-                                    color="#0F1E4A",
-                                    on_click=lambda _: show_message(
-                                        "Explora nuestras categorías y promociones."
+                                localize_property(
+                                    ft.FilledButton(
+                                        content=translate("hero.explore_offers"),
+                                        icon=ft.Icons.ARROW_FORWARD,
+                                        bgcolor="#FFFFFF",
+                                        color="#0F1E4A",
+                                        on_click=lambda _: show_message(
+                                            "hero.explore_message"
+                                        ),
                                     ),
+                                    "content",
+                                    "hero.explore_offers",
                                 ),
-                                ft.TextButton(
-                                    content="Ver condiciones",
-                                    style=ft.ButtonStyle(color="#CBD5E1"),
-                                    on_click=lambda _: show_information(
-                                        "Condiciones de la promoción",
-                                        "Promoción válida en productos seleccionados hasta agotar existencias. "
-                                        "Consulta disponibilidad y condiciones antes de comprar.",
+                                localize_property(
+                                    ft.TextButton(
+                                        content=translate("hero.conditions"),
+                                        style=ft.ButtonStyle(color="#CBD5E1"),
+                                        on_click=lambda _: show_information(
+                                            "hero.conditions",
+                                            "hero.conditions_message",
+                                        ),
                                     ),
+                                    "content",
+                                    "hero.conditions",
                                 ),
                             ],
                         ),
@@ -727,8 +848,8 @@ def main(page: ft.Page) -> None:
                                         ft.Column(
                                             spacing=2,
                                             controls=[
-                                                ft.Text(
-                                                    "OFERTAS",
+                                                localized_text(
+                                                    "hero.offers",
                                                     size=10,
                                                     color="#94A3B8",
                                                     weight=ft.FontWeight.BOLD,
@@ -776,6 +897,33 @@ def main(page: ft.Page) -> None:
         # Para cambiar la imagen de una categoría, edita category.image_name en backend/catalog.py
         # o reemplaza el archivo en assets/categories/. Para usar imagen en lugar de icono
         # como fallback, reemplaza el error_content por ft.Image(...).
+        category_key = CATEGORY_KEYS[category.name]
+        category_name_key = f"category.{category_key}.name"
+        category_image = ft.Image(
+            src=f"categories/{category.image_name}",
+            width=254,
+            height=148,
+            fit=ft.BoxFit.COVER,
+            border_radius=14,
+            semantics_label=translate(f"category.{category_key}.image"),
+            error_content=ft.Container(
+                width=254,
+                height=148,
+                border_radius=14,
+                bgcolor=category.surface,
+                alignment=ft.Alignment.CENTER,
+                content=ft.Icon(
+                    CATEGORY_ICONS[category.icon_name],
+                    color=category.accent,
+                    size=54,
+                ),
+            ),
+        )
+        localize_property(
+            category_image,
+            "semantics_label",
+            f"category.{category_key}.image",
+        )
         return ft.Container(
             width=276,
             padding=10,
@@ -787,26 +935,7 @@ def main(page: ft.Page) -> None:
             content=ft.Column(
                 spacing=10,
                 controls=[
-                    ft.Image(
-                        src=f"categories/{category.image_name}",
-                        width=254,
-                        height=148,
-                        fit=ft.BoxFit.COVER,
-                        border_radius=14,
-                        semantics_label=f"Imagen de la categoría {category.name}",
-                        error_content=ft.Container(
-                            width=254,
-                            height=148,
-                            border_radius=14,
-                            bgcolor=category.surface,
-                            alignment=ft.Alignment.CENTER,
-                            content=ft.Icon(
-                                CATEGORY_ICONS[category.icon_name],
-                                color=category.accent,
-                                size=54,
-                            ),
-                        ),
-                    ),
+                    category_image,
                     ft.Row(
                         spacing=8,
                         controls=[
@@ -814,14 +943,14 @@ def main(page: ft.Page) -> None:
                                 expand=True,
                                 spacing=3,
                                 controls=[
-                                    ft.Text(
-                                        category.name,
+                                    localized_text(
+                                        category_name_key,
                                         size=14,
                                         weight=ft.FontWeight.BOLD,
                                         color=TEXT,
                                     ),
-                                    ft.Text(
-                                        category.subtitle,
+                                    localized_text(
+                                        f"category.{category_key}.subtitle",
                                         size=12,
                                         color="#94A3B8",
                                     ),
@@ -869,10 +998,47 @@ def main(page: ft.Page) -> None:
         # El fallback usa iconos de Flet por categoría si la imagen no carga.
         # Para cambiar el fallback a una imagen genérica, reemplaza error_content por ft.Image(src="images/placeholder.svg", ...).
         category = categories_by_name.get(product["categoria"])
+        category_key = CATEGORY_KEYS[product["categoria"]]
+        product_key = f"product.{product['id']}"
         image_src = product["imagen"]
         fallback_icon = CATEGORY_ICONS.get(category.icon_name, ft.Icons.IMAGE) if category else ft.Icons.IMAGE
         fallback_color = category.accent if category else PRIMARY
         fallback_bg = category.surface if category else "#EEF2FF"
+        product_image = ft.Image(
+            src=image_src,
+            width=240,
+            height=132,
+            fit=ft.BoxFit.COVER,
+            border_radius=12,
+            semantics_label=translate(f"{product_key}.image"),
+            error_content=ft.Container(
+                width=240,
+                height=132,
+                border_radius=12,
+                bgcolor=fallback_bg,
+                alignment=ft.Alignment.CENTER,
+                content=ft.Icon(
+                    fallback_icon,
+                    color=fallback_color,
+                    size=48,
+                ),
+            ),
+        )
+        localize_property(
+            product_image,
+            "semantics_label",
+            f"{product_key}.image",
+        )
+        add_to_cart_button = ft.FilledButton(
+            content=translate("cart.add_product"),
+            icon=ft.Icons.ADD_SHOPPING_CART,
+            bgcolor=PRIMARY,
+            color="#FFFFFF",
+            on_click=lambda _, product_id=product["id"]: add_product_from_card(
+                product_id
+            ),
+        )
+        localize_property(add_to_cart_button, "content", "cart.add_product")
         card = ft.Container(
             col={"xs": 12, "sm": 6, "lg": 3},
             padding=12,
@@ -882,41 +1048,22 @@ def main(page: ft.Page) -> None:
             content=ft.Column(
                 spacing=9,
                 controls=[
-                    ft.Image(
-                        src=image_src,
-                        width=240,
-                        height=132,
-                        fit=ft.BoxFit.COVER,
-                        border_radius=12,
-                        semantics_label=f"Imagen referencial de {product['nombre']}",
-                        error_content=ft.Container(
-                            width=240,
-                            height=132,
-                            border_radius=12,
-                            bgcolor=fallback_bg,
-                            alignment=ft.Alignment.CENTER,
-                            content=ft.Icon(
-                                fallback_icon,
-                                color=fallback_color,
-                                size=48,
-                            ),
-                        ),
-                    ),
-                    ft.Text(
-                        product["categoria"].upper(),
+                    product_image,
+                    localized_text(
+                        f"category.{category_key}.label",
                         size=11,
                         color=category.accent if category else PRIMARY,
                         weight=ft.FontWeight.BOLD,
                     ),
-                    ft.Text(
-                        product["nombre"],
+                    localized_text(
+                        f"{product_key}.name",
                         size=15,
                         color=TEXT,
                         weight=ft.FontWeight.BOLD,
                         max_lines=2,
                     ),
-                    ft.Text(
-                        product["descripcion"],
+                    localized_text(
+                        f"{product_key}.description",
                         size=12,
                         color=MUTED,
                         max_lines=2,
@@ -927,15 +1074,7 @@ def main(page: ft.Page) -> None:
                         color=TEXT,
                         weight=ft.FontWeight.BOLD,
                     ),
-                    ft.FilledButton(
-                        content="Agregar al carrito",
-                        icon=ft.Icons.ADD_SHOPPING_CART,
-                        bgcolor=PRIMARY,
-                        color="#FFFFFF",
-                        on_click=lambda _, product_id=product["id"]: add_product_from_card(
-                            product_id
-                        ),
-                    ),
+                    add_to_cart_button,
                 ],
             ),
         )
@@ -955,13 +1094,13 @@ def main(page: ft.Page) -> None:
         controls=product_cards,
     )
     product_section_title = ft.Text(
-        "Productos destacados",
+        translate("products.featured"),
         size=24,
         weight=ft.FontWeight.BOLD,
         color=TEXT,
     )
     product_count_label = ft.Text(
-        f"Explora {len(featured_products)} productos destacados",
+        translate("products.featured_count", count=len(featured_products)),
         size=14,
         color="#94A3B8",
     )
@@ -977,8 +1116,8 @@ def main(page: ft.Page) -> None:
     all_products_content = (
         all_products_grid
         if CATALOGO_PRODUCTOS
-        else ft.Text(
-            "El catálogo está vacío por el momento.",
+        else localized_text(
+            "products.empty",
             size=14,
             color="#94A3B8",
         )
@@ -989,16 +1128,24 @@ def main(page: ft.Page) -> None:
             ft.Column(
                 spacing=4,
                 controls=[
-                    ft.Text(
-                        "Todos los productos",
+                    localized_text(
+                        "products.all",
                         size=24,
                         weight=ft.FontWeight.BOLD,
                         color=TEXT,
                     ),
-                    ft.Text(
-                        f"{len(CATALOGO_PRODUCTOS)} productos en el catálogo",
-                        size=14,
-                        color="#94A3B8",
+                    localize_property(
+                        ft.Text(
+                            translate(
+                                "products.all_count",
+                                count=len(CATALOGO_PRODUCTOS),
+                            ),
+                            size=14,
+                            color="#94A3B8",
+                        ),
+                        "value",
+                        "products.all_count",
+                        {"count": len(CATALOGO_PRODUCTOS)},
                     ),
                 ],
             ),
@@ -1006,27 +1153,84 @@ def main(page: ft.Page) -> None:
         ],
     )
 
+    selected_category_name: str | None = None
+    current_product_count = len(featured_products)
+    current_count_key = "products.featured_count"
+
+    def update_product_section_text() -> None:
+        if selected_category_name is None:
+            product_section_title.value = translate("products.featured")
+            category_label = ""
+        else:
+            category_key = CATEGORY_KEYS[selected_category_name]
+            category_label = translate(f"category.{category_key}.name")
+            product_section_title.value = translate(
+                "products.in_category",
+                category=category_label,
+            )
+        product_count_label.value = translate(
+            current_count_key,
+            count=current_product_count,
+            category=category_label,
+        )
+
     def select_category(category_name: str | None) -> None:
+        nonlocal selected_category_name, current_product_count, current_count_key
         products = get_products_by_category(CATALOGO_PRODUCTOS, category_name)
         product_grid.controls = [
             product_card(product)
             for product in products
         ]
+        selected_category_name = category_name
+        current_product_count = len(products)
         if category_name is None:
-            product_section_title.value = "Productos destacados"
-            product_count_label.value = f"Explora {len(products)} productos de tecnología"
+            current_count_key = "products.browse_count"
             set_active_navigation("Inicio")
         else:
-            product_section_title.value = f"Productos de {category_name}"
-            product_count_label.value = f"{len(products)} productos encontrados"
+            current_count_key = "products.category_count"
             set_active_navigation(
                 category_name if category_name in nav_items else None
             )
+        update_product_section_text()
         page.update()
         if category_name is not None:
             show_message(
-                f"Mostrando {len(products)} productos de {category_name}."
+                "products.category_message",
+                count=len(products),
+                category=lambda: translate(
+                    f"category.{CATEGORY_KEYS[category_name]}.name"
+                ),
             )
+
+    def set_language(language_code: str) -> None:
+        nonlocal language
+        if language_code == language:
+            return
+        language = language_code
+        page.title = translate("page.title")
+        active_localized_controls = []
+        for control_ref, property_name, key, values in localized_controls:
+            control = control_ref()
+            if control is None:
+                continue
+            setattr(control, property_name, translate(key, **values))
+            active_localized_controls.append(
+                (control_ref, property_name, key, values)
+            )
+        localized_controls[:] = active_localized_controls
+        set_slide(selected_slide, update=False)
+        update_product_section_text()
+        theme_button.tooltip = translate(
+            "theme.enable_light" if dark_mode else "theme.enable_dark"
+        )
+        for code, label in language_labels.items():
+            label.color = PRIMARY if code == language else MUTED
+            label.weight = (
+                ft.FontWeight.BOLD if code == language else ft.FontWeight.NORMAL
+            )
+        if cart_dialog_open:
+            refresh_cart(get_cart_summary(cart, CATALOGO_PRODUCTOS))
+        page.update()
 
     main_content = ft.Container(
         expand=True,
@@ -1053,14 +1257,14 @@ def main(page: ft.Page) -> None:
                                         content=ft.Column(
                                             spacing=4,
                                             controls=[
-                                                ft.Text(
-                                                    "Compra por categoría",
+                                                localized_text(
+                                                    "categories.title",
                                                     size=24,
                                                     weight=ft.FontWeight.BOLD,
                                                     color=TEXT,
                                                 ),
-                                                ft.Text(
-                                                    "Encuentra rápido lo que estás buscando",
+                                                localized_text(
+                                                    "categories.subtitle",
                                                     size=14,
                                                     color="#94A3B8",
                                                 ),
@@ -1072,15 +1276,27 @@ def main(page: ft.Page) -> None:
                                         content=ft.Row(
                                             alignment=ft.MainAxisAlignment.END,
                                             controls=[
-                                                ft.IconButton(
-                                                    icon=ft.Icons.ARROW_BACK,
-                                                    tooltip="Categorías anteriores",
-                                                    on_click=scroll_to_previous_categories,
+                                                localize_property(
+                                                    ft.IconButton(
+                                                        icon=ft.Icons.ARROW_BACK,
+                                                        tooltip=translate(
+                                                            "categories.previous"
+                                                        ),
+                                                        on_click=scroll_to_previous_categories,
+                                                    ),
+                                                    "tooltip",
+                                                    "categories.previous",
                                                 ),
-                                                ft.IconButton(
-                                                    icon=ft.Icons.ARROW_FORWARD,
-                                                    tooltip="Más categorías",
-                                                    on_click=scroll_to_next_categories,
+                                                localize_property(
+                                                    ft.IconButton(
+                                                        icon=ft.Icons.ARROW_FORWARD,
+                                                        tooltip=translate(
+                                                            "categories.next"
+                                                        ),
+                                                        on_click=scroll_to_next_categories,
+                                                    ),
+                                                    "tooltip",
+                                                    "categories.next",
                                                 ),
                                             ],
                                         ),
@@ -1109,57 +1325,85 @@ def main(page: ft.Page) -> None:
         ),
     )
 
-    page.add(
-        ft.Column(
-            expand=True,
-            horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
-            spacing=0,
-            scroll=ft.ScrollMode.AUTO,
-            controls=[
-                ft.Container(
-                    padding=ft.Padding.symmetric(horizontal=20, vertical=9),
-                    bgcolor=NAVY,
-                    content=ft.Row(
-                        alignment=ft.MainAxisAlignment.CENTER,
-                        wrap=True,
-                        spacing=28,
-                        controls=[
-                            ft.Row(
-                                spacing=8,
-                                controls=[
-                                    ft.Icon(
-                                        ft.Icons.LOCAL_SHIPPING_OUTLINED,
-                                        color="#CBD5E1",
-                                        size=16,
-                                    ),
-                                    ft.Text(
-                                        "Envío gratis en compras mayores a $1,500",
-                                        size=12,
-                                        color="#FFFFFF",
-                                    ),
-                                ],
-                            ),
-                            ft.Row(
-                                spacing=8,
-                                controls=[
-                                    ft.Icon(
-                                        ft.Icons.SHIELD_OUTLINED,
-                                        color="#CBD5E1",
-                                        size=15,
-                                    ),
-                                    ft.Text(
-                                        "Compra segura · Garantía oficial",
-                                        size=12,
-                                        color="#CBD5E1",
-                                    ),
-                                ],
-                            ),
-                        ],
-                    ),
+    main_view = ft.Column(
+        expand=True,
+        horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
+        spacing=0,
+        scroll=ft.ScrollMode.AUTO,
+        controls=[
+            ft.Container(
+                padding=ft.Padding.symmetric(horizontal=20, vertical=9),
+                bgcolor=NAVY,
+                content=ft.Row(
+                    alignment=ft.MainAxisAlignment.CENTER,
+                    wrap=True,
+                    spacing=28,
+                    controls=[
+                        ft.Row(
+                            spacing=8,
+                            controls=[
+                                ft.Icon(
+                                    ft.Icons.LOCAL_SHIPPING_OUTLINED,
+                                    color="#CBD5E1",
+                                    size=16,
+                                ),
+                                localized_text(
+                                    "banner.free_shipping",
+                                    size=12,
+                                    color="#FFFFFF",
+                                ),
+                            ],
+                        ),
+                        ft.Row(
+                            spacing=8,
+                            controls=[
+                                ft.Icon(
+                                    ft.Icons.SHIELD_OUTLINED,
+                                    color="#CBD5E1",
+                                    size=15,
+                                ),
+                                localized_text(
+                                    "banner.secure_purchase",
+                                    size=12,
+                                    color="#CBD5E1",
+                                ),
+                            ],
+                        ),
+                    ],
                 ),
-                header,
-                navigation,
-                main_content,
-            ],
+            ),
+            header,
+            navigation,
+            main_content,
+        ],
+    )
+
+    page.controls.clear()
+    if loader_control is None:
+        page.add(main_view)
+        return
+
+    loader_overlay = ft.Container(
+        expand=True,
+        bgcolor=NAVY,
+        alignment=ft.Alignment.CENTER,
+        content=loader_control,
+        animate_opacity=ft.Animation(
+            LOADER_FADE_DURATION_MS,
+            ft.AnimationCurve.EASE_IN_OUT,
+        ),
+    )
+    page.add(
+        ft.Stack(
+            expand=True,
+            alignment=ft.Alignment.CENTER,
+            fit=ft.StackFit.EXPAND,
+            controls=[main_view, loader_overlay],
         )
     )
+    await asyncio.sleep(LOADER_FADE_START_DELAY_SECONDS)
+    loader_overlay.opacity = 0
+    page.update()
+    await asyncio.sleep(LOADER_FADE_DURATION_MS / 1000)
+    page.controls.clear()
+    page.add(main_view)
