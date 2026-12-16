@@ -1,6 +1,19 @@
 # Catálogo temporal de productos de Techstore.
-# Modifica manualmente los datos de cada producto aquí.
-# Las imágenes se encuentran en assets/images/.
+# MODIFICACIÓN MANUAL: Edita esta lista para cambiar nombre, categoría, descripción,
+# precio, precio_anterior, descuento, etiqueta, estado destacado e imagen de cada producto.
+# Las imágenes se encuentran en assets/images/. Para reemplazar una imagen SVG por JPG/PNG/WebP,
+# cambia solo la ruta en el campo "imagen" (ej: "images/laptop_asus.jpg").
+# Estructura de cada producto:
+#   - id: identificador único (entero)
+#   - nombre: nombre del producto (string)
+#   - categoria: categoría existente (Laptops, Celulares, Audio, Accesorios, Tablets, Smartwatches, etc.)
+#   - descripcion: descripción breve (string)
+#   - precio: precio actual en MXN (entero)
+#   - precio_anterior: precio anterior para mostrar descuento o None (entero o None)
+#   - descuento: porcentaje de descuento o None (entero o None)
+#   - etiqueta: etiqueta comercial ("Nuevo", "Oferta", "Top") o None (string o None)
+#   - destacado: True para mostrar en página principal, False para solo en categoría (bool)
+#   - imagen: ruta relativa desde assets/ (ej: "images/laptop_asus.svg")
 
 CATALOGO_PRODUCTOS = [
     {

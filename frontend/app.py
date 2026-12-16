@@ -1,19 +1,26 @@
 import flet as ft
 
+from backend.carrito import (
+    add_product_to_cart,
+    decrease_product_quantity,
+    get_cart_summary,
+    increase_product_quantity,
+    remove_product_from_cart,
+)
 from backend.catalog import (
     CATEGORIES,
-    PRODUCTS,
     PROMOTIONS,
     Category,
-    Product,
-    get_cart_item_count,
-    get_products_by_category,
     search_catalog,
 )
+from frontend.catalogo import CATALOGO_PRODUCTOS
 
 PRIMARY = "#4F46E5"
 NAVY = "#0B1739"
 PAGE_BG = "#F8FAFC"
+CART_DIALOG_WIDTH = 520
+CART_ITEMS_HEIGHT = 360
+CART_EMPTY_STATE_HEIGHT = 64
 TEXT = "#0F172A"
 MUTED = "#64748B"
 CATEGORY_ICONS = {
@@ -32,12 +39,31 @@ CATEGORY_ICONS = {
 }
 
 
+def get_products_by_category(catalog: list[dict], category_name: str | None = None) -> list[dict]:
+    """Filtra productos del catálogo por categoría."""
+    if category_name is None:
+        return catalog
+    return [product for product in catalog if product["categoria"] == category_name]
+
+
+def get_featured_products(catalog: list[dict]) -> list[dict]:
+    """Obtiene solo los productos destacados (destacado=True)."""
+    return [product for product in catalog if product.get("destacado", False)]
+
+
 def main(page: ft.Page) -> None:
     page.title = "Techstore | Tecnología que te lleva más lejos"
     page.bgcolor = PAGE_BG
     page.padding = 0
     page.theme_mode = ft.ThemeMode.LIGHT
-    cart_count = get_cart_item_count()
+    cart: dict[int, int] = {}
+    cart_count_label = ft.Text(
+        "0",
+        size=10,
+        color="#FFFFFF",
+        weight=ft.FontWeight.BOLD,
+    )
+    cart_dialog_open = False
 
     def show_message(message: str) -> None:
         page.show_dialog(
@@ -47,6 +73,188 @@ def main(page: ft.Page) -> None:
                 duration=3000,
             )
         )
+
+    def close_cart(_) -> None:
+        nonlocal cart_dialog_open
+        cart_dialog_open = False
+        page.pop_dialog()
+
+    def on_cart_dialog_dismiss(_) -> None:
+        nonlocal cart_dialog_open
+        cart_dialog_open = False
+
+    cart_dialog = ft.AlertDialog(
+        modal=True,
+        title=ft.Text("Tu carrito", weight=ft.FontWeight.BOLD, color=TEXT),
+        content=ft.Text("Tu carrito está vacío", color=MUTED),
+        actions=[
+            ft.TextButton(
+                content="Cerrar",
+                on_click=close_cart,
+            )
+        ],
+        actions_alignment=ft.MainAxisAlignment.END,
+        bgcolor="#FFFFFF",
+        on_dismiss=on_cart_dialog_dismiss,
+    )
+
+    def cart_item_control(item: dict) -> ft.Container:
+        return ft.Container(
+            padding=10,
+            bgcolor="#FFFFFF",
+            border=ft.Border.all(1, "#F1F5F9"),
+            border_radius=12,
+            content=ft.Column(
+                spacing=6,
+                controls=[
+                    ft.Row(
+                        alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
+                        controls=[
+                            ft.Column(
+                                expand=True,
+                                spacing=3,
+                                controls=[
+                                    ft.Text(
+                                        item["name"],
+                                        size=14,
+                                        color=TEXT,
+                                        weight=ft.FontWeight.BOLD,
+                                        max_lines=2,
+                                    ),
+                                    ft.Text(
+                                        f"Precio unitario: ${item['unit_price']:,.2f} MXN",
+                                        size=12,
+                                        color=MUTED,
+                                    ),
+                                    ft.Text(
+                                        f"Subtotal: ${item['subtotal']:,.2f} MXN",
+                                        size=12,
+                                        color=TEXT,
+                                        weight=ft.FontWeight.BOLD,
+                                    ),
+                                ],
+                            ),
+                            ft.IconButton(
+                                icon=ft.Icons.DELETE_OUTLINE,
+                                tooltip="Eliminar producto",
+                                on_click=lambda _, product_id=item["id"]: remove_cart_item(
+                                    product_id
+                                ),
+                            ),
+                        ],
+                    ),
+                    ft.Row(
+                        alignment=ft.MainAxisAlignment.END,
+                        controls=[
+                            ft.Text("Cantidad", size=12, color=MUTED),
+                            ft.IconButton(
+                                icon=ft.Icons.REMOVE,
+                                tooltip="Disminuir cantidad",
+                                disabled=item["quantity"] == 1,
+                                on_click=lambda _, product_id=item["id"]: update_cart_quantity(
+                                    product_id, increase=False
+                                ),
+                            ),
+                            ft.Text(
+                                str(item["quantity"]),
+                                size=14,
+                                color=TEXT,
+                                weight=ft.FontWeight.BOLD,
+                            ),
+                            ft.IconButton(
+                                icon=ft.Icons.ADD,
+                                tooltip="Aumentar cantidad",
+                                on_click=lambda _, product_id=item["id"]: update_cart_quantity(
+                                    product_id, increase=True
+                                ),
+                            ),
+                        ],
+                    ),
+                ],
+            ),
+        )
+
+    def build_cart_content(summary: dict) -> ft.Container:
+        items = summary["items"]
+        item_controls = (
+            [cart_item_control(item) for item in items]
+            if items
+            else [ft.Text("Tu carrito está vacío", size=14, color=MUTED)]
+        )
+        return ft.Container(
+            width=CART_DIALOG_WIDTH,
+            content=ft.Column(
+                spacing=10,
+                controls=[
+                    ft.Column(
+                        height=(
+                            CART_ITEMS_HEIGHT
+                            if items
+                            else CART_EMPTY_STATE_HEIGHT
+                        ),
+                        spacing=10,
+                        scroll=ft.ScrollMode.AUTO,
+                        controls=item_controls,
+                    ),
+                    ft.Divider(),
+                    ft.Row(
+                        alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
+                        controls=[
+                            ft.Text("Total", size=16, color=TEXT, weight=ft.FontWeight.BOLD),
+                            ft.Text(
+                                f"${summary['total']:,.2f} MXN",
+                                size=16,
+                                color=TEXT,
+                                weight=ft.FontWeight.BOLD,
+                            ),
+                        ],
+                    ),
+                ],
+            ),
+        )
+
+    def refresh_cart(summary: dict) -> None:
+        cart_count_label.value = str(summary["item_count"])
+        cart_dialog.content = build_cart_content(summary)
+        if cart_dialog_open:
+            page.update()
+
+    def open_cart(summary: dict | None = None) -> None:
+        nonlocal cart_dialog_open
+        current_summary = summary or get_cart_summary(cart, CATALOGO_PRODUCTOS)
+        refresh_cart(current_summary)
+        if not cart_dialog_open:
+            page.show_dialog(cart_dialog)
+            cart_dialog_open = True
+
+    def update_cart_quantity(product_id: int, increase: bool) -> None:
+        operation = (
+            increase_product_quantity
+            if increase
+            else decrease_product_quantity
+        )
+        try:
+            summary = operation(cart, CATALOGO_PRODUCTOS, product_id)
+        except ValueError:
+            show_message("No se pudo actualizar la cantidad del producto.")
+            return
+        refresh_cart(summary)
+
+    def remove_cart_item(product_id: int) -> None:
+        try:
+            summary = remove_product_from_cart(cart, CATALOGO_PRODUCTOS, product_id)
+        except ValueError:
+            show_message("No se pudo eliminar el producto del carrito.")
+            return
+        refresh_cart(summary)
+
+    def add_product_from_card(product_id: int) -> None:
+        try:
+            summary = add_product_to_cart(cart, CATALOGO_PRODUCTOS, product_id)
+        except ValueError:
+            show_message("No se pudo agregar el producto al carrito.")
+            return
+        open_cart(summary)
 
     search_field = ft.TextField(
         hint_text="Busca laptops, audífonos, accesorios...",
@@ -78,12 +286,10 @@ def main(page: ft.Page) -> None:
         )
         page.show_dialog(dialog)
 
-    def open_cart() -> None:
-        show_information(
-            "Tu carrito",
-            f"Tienes {cart_count} productos en tu carrito. Inicia sesión para continuar con tu compra.",
-        )
-
+    # LOGOTIPO DE LA TIENDA - MODIFICACIÓN MANUAL:
+    # Para cambiar el logotipo, reemplaza el contenido del Container (icono) por una imagen:
+    # ft.Image(src="images/logo.svg", width=40, height=40) o cambia el texto "techstore".
+    # El icono actual (ARROW_FORWARD_IOS) es un recurso gráfico de Flet; puede sustituirse por una imagen propia.
     logo = ft.Row(
         spacing=10,
         controls=[
@@ -150,12 +356,7 @@ def main(page: ft.Page) -> None:
                                     border_radius=20,
                                     bgcolor=PRIMARY,
                                     alignment=ft.Alignment.CENTER,
-                                    content=ft.Text(
-                                        str(cart_count),
-                                        size=10,
-                                        color="#FFFFFF",
-                                        weight=ft.FontWeight.BOLD,
-                                    ),
+                                    content=cart_count_label,
                                 ),
                             ],
                         ),
@@ -267,6 +468,12 @@ def main(page: ft.Page) -> None:
     )
     slide_dots: list[ft.IconButton] = []
 
+    # BANNER PRINCIPAL (HERO) - MODIFICACIÓN MANUAL:
+    # Los textos del banner (tag, title, description, badge) provienen de PROMOTIONS en backend/catalog.py.
+    # Para cambiar la imagen del banner (actualmente laptop_illustration con icono AUTO_AWESOME),
+    # reemplaza laptop_illustration por: ft.Image(src="images/banner_hero.svg", width=320, height=205, fit=ft.BoxFit.COVER, border_radius=18)
+    # Los iconos de navegación del carrusel (slide_dots) usan ft.Icons.CIRCLE de Flet.
+
     def set_slide(index: int) -> None:
         slide = PROMOTIONS[index]
         hero_tag.value = slide.tag
@@ -289,6 +496,9 @@ def main(page: ft.Page) -> None:
             )
         )
 
+    # ILUSTRACIÓN DEL BANNER - MODIFICACIÓN MANUAL:
+    # Actualmente usa un icono de Flet (AUTO_AWESOME) dentro de contenedores decorativos.
+    # Para reemplazar por una imagen real: ft.Image(src="images/banner_hero.svg", width=320, height=205, fit=ft.BoxFit.COVER, border_radius=18)
     laptop_illustration = ft.Column(
         horizontal_alignment=ft.CrossAxisAlignment.CENTER,
         spacing=0,
@@ -432,6 +642,12 @@ def main(page: ft.Page) -> None:
     )
 
     def category_card(category: Category) -> ft.Container:
+        # IMÁGENES DE CATEGORÍAS - MODIFICACIÓN MANUAL:
+        # Las imágenes se cargan desde assets/categories/{category.image_name} (PNG).
+        # El fallback usa iconos de Flet (CATEGORY_ICONS) si la imagen no carga.
+        # Para cambiar la imagen de una categoría, edita category.image_name en backend/catalog.py
+        # o reemplaza el archivo en assets/categories/. Para usar imagen en lugar de icono
+        # como fallback, reemplaza el error_content por ft.Image(...).
         return ft.Container(
             width=276,
             padding=10,
@@ -517,8 +733,18 @@ def main(page: ft.Page) -> None:
 
     categories_by_name = {category.name: category for category in CATEGORIES}
 
-    def product_card(product: Product) -> ft.Container:
-        category = categories_by_name[product.category]
+    def product_card(product: dict) -> ft.Container:
+        # TARJETAS DE PRODUCTO - MODIFICACIÓN MANUAL:
+        # Los datos del producto provienen de CATALOGO_PRODUCTOS en frontend/catalogo.py.
+        # Para cambiar nombre, categoría, descripción, precio, imagen: edita el diccionario en catalogo.py.
+        # Las imágenes se cargan desde assets/{product["imagen"]} (SVG/JPG/PNG/WebP).
+        # El fallback usa iconos de Flet por categoría si la imagen no carga.
+        # Para cambiar el fallback a una imagen genérica, reemplaza error_content por ft.Image(src="images/placeholder.svg", ...).
+        category = categories_by_name.get(product["categoria"])
+        image_src = product["imagen"]
+        fallback_icon = CATEGORY_ICONS.get(category.icon_name, ft.Icons.IMAGE) if category else ft.Icons.IMAGE
+        fallback_color = category.accent if category else PRIMARY
+        fallback_bg = category.surface if category else "#EEF2FF"
         return ft.Container(
             col={"xs": 12, "sm": 6, "lg": 3},
             padding=12,
@@ -529,57 +755,67 @@ def main(page: ft.Page) -> None:
                 spacing=9,
                 controls=[
                     ft.Image(
-                        src=f"categories/{product.image_name}",
+                        src=image_src,
                         width=240,
                         height=132,
                         fit=ft.BoxFit.COVER,
                         border_radius=12,
-                        semantics_label=f"Imagen referencial de {product.name}",
+                        semantics_label=f"Imagen referencial de {product['nombre']}",
                         error_content=ft.Container(
                             width=240,
                             height=132,
                             border_radius=12,
-                            bgcolor=category.surface,
+                            bgcolor=fallback_bg,
                             alignment=ft.Alignment.CENTER,
                             content=ft.Icon(
-                                CATEGORY_ICONS[category.icon_name],
-                                color=category.accent,
+                                fallback_icon,
+                                color=fallback_color,
                                 size=48,
                             ),
                         ),
                     ),
                     ft.Text(
-                        product.category.upper(),
+                        product["categoria"].upper(),
                         size=11,
-                        color=category.accent,
+                        color=category.accent if category else PRIMARY,
                         weight=ft.FontWeight.BOLD,
                     ),
                     ft.Text(
-                        product.name,
+                        product["nombre"],
                         size=15,
                         color=TEXT,
                         weight=ft.FontWeight.BOLD,
                         max_lines=2,
                     ),
                     ft.Text(
-                        product.description,
+                        product["descripcion"],
                         size=12,
                         color=MUTED,
                         max_lines=2,
                     ),
                     ft.Text(
-                        f"${product.price_mxn:,.0f} MXN",
+                        f"${product['precio']:,.0f} MXN",
                         size=18,
                         color=TEXT,
                         weight=ft.FontWeight.BOLD,
+                    ),
+                    ft.FilledButton(
+                        content="Agregar al carrito",
+                        icon=ft.Icons.ADD_SHOPPING_CART,
+                        bgcolor=PRIMARY,
+                        color="#FFFFFF",
+                        on_click=lambda _, product_id=product["id"]: add_product_from_card(
+                            product_id
+                        ),
                     ),
                 ],
             ),
         )
 
+    featured_products = get_featured_products(CATALOGO_PRODUCTOS)
     product_cards = [
         product_card(product)
-        for product in PRODUCTS
+        for product in featured_products
     ]
     product_grid = ft.ResponsiveRow(
         columns=12,
@@ -594,13 +830,53 @@ def main(page: ft.Page) -> None:
         color=TEXT,
     )
     product_count_label = ft.Text(
-        f"Explora {len(PRODUCTS)} productos de tecnología",
+        f"Explora {len(featured_products)} productos destacados",
         size=14,
         color="#94A3B8",
     )
+    all_products_grid = ft.ResponsiveRow(
+        columns=12,
+        spacing=16,
+        run_spacing=16,
+        controls=[
+            product_card(product)
+            for product in CATALOGO_PRODUCTOS
+        ],
+    )
+    all_products_content = (
+        all_products_grid
+        if CATALOGO_PRODUCTOS
+        else ft.Text(
+            "El catálogo está vacío por el momento.",
+            size=14,
+            color="#94A3B8",
+        )
+    )
+    all_products_section = ft.Column(
+        spacing=18,
+        controls=[
+            ft.Column(
+                spacing=4,
+                controls=[
+                    ft.Text(
+                        "Todos los productos",
+                        size=24,
+                        weight=ft.FontWeight.BOLD,
+                        color=TEXT,
+                    ),
+                    ft.Text(
+                        f"{len(CATALOGO_PRODUCTOS)} productos en el catálogo",
+                        size=14,
+                        color="#94A3B8",
+                    ),
+                ],
+            ),
+            all_products_content,
+        ],
+    )
 
     def select_category(category_name: str | None) -> None:
-        products = get_products_by_category(category_name)
+        products = get_products_by_category(CATALOGO_PRODUCTOS, category_name)
         product_grid.controls = [
             product_card(product)
             for product in products
@@ -696,6 +972,7 @@ def main(page: ft.Page) -> None:
                             product_grid,
                         ],
                     ),
+                    all_products_section,
                 ],
             ),
         ),
