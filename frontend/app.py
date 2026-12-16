@@ -216,8 +216,7 @@ def main(page: ft.Page) -> None:
     def refresh_cart(summary: dict) -> None:
         cart_count_label.value = str(summary["item_count"])
         cart_dialog.content = build_cart_content(summary)
-        if cart_dialog_open:
-            page.update()
+        page.update()
 
     def open_cart(summary: dict | None = None) -> None:
         nonlocal cart_dialog_open
@@ -413,7 +412,7 @@ def main(page: ft.Page) -> None:
         page.update()
         show_message(f"Mostrando la sección {name}.")
 
-    nav_names = ["Inicio", "Laptops", "Celulares", "Audio", "Accesorios", "Ofertas"]
+    nav_names = ["Inicio", "Laptops", "Celulares", "Audio1", "Accesorios1", "Ofertas1"]
     nav_controls: list[ft.Control] = []
     for name in nav_names:
         label = ft.Text(
